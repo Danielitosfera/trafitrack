@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>TrafiTrack · Conductor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --ink:#0f172a; --mut:#64748b; --bord:#e2e8f0; --fondo:#f1f5f9; --card:#fff; --brand:#2563eb; --ok:#16a34a; --rojo:#dc2626; --ambar:#d97706;
+          --sombra:0 1px 2px rgba(15,23,42,.08), 0 8px 24px rgba(15,23,42,.10); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--fondo); color:var(--ink); font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; gap:14px; padding:16px 14px 28px; }
+  [hidden] { display:none !important; }
+  .top { width:100%; max-width:480px; display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:12px; background:var(--brand); display:grid; place-items:center; flex:none; }
+  .top h1 { margin:0; font-size:18px; letter-spacing:-.2px; line-height:1.15; }
+  .top small { color:var(--mut); font-size:12px; }
+  .top > div { flex:1; min-width:0; }
+  #estado { display:flex; align-items:center; gap:7px; padding:7px 12px; border-radius:20px; font-size:12px; font-weight:600; background:#fff; border:1px solid var(--bord); color:var(--mut); white-space:nowrap; }
+  #estado .dot { width:8px; height:8px; border-radius:50%; background:#cbd5e1; flex:none; }
+  #estado.ok { color:var(--ok); border-color:#bbf7d0; background:#f0fdf4; } #estado.ok .dot { background:var(--ok); }
+  #estado.warn { color:var(--ambar); border-color:#fde68a; background:#fffbeb; } #estado.warn .dot { background:var(--ambar); }
+
+  .card { width:100%; max-width:480px; background:var(--card); border:1px solid var(--bord); border-radius:16px; padding:20px; box-shadow:var(--sombra); }
+  .paso { margin-bottom:18px; }
+  label { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; margin-bottom:8px; }
+  label i { width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff; font-style:normal; font-size:12px; display:grid; place-items:center; flex:none; }
+  label span { font-weight:500; color:var(--mut); font-size:12px; }
+  select, input[type=search] { width:100%; padding:13px 14px; font:inherit; font-size:15px; color:var(--ink); background:#fff; border:1px solid #cbd5e1; border-radius:10px; }
+  select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+           background-repeat:no-repeat; background-position:right 12px center; padding-right:36px; }
+  input[type=search] { margin-bottom:8px; }
+  select:focus, input:focus { outline:2px solid var(--brand); outline-offset:-1px; }
+  select:disabled { background-color:var(--fondo); color:var(--mut); }
+  #bloqueSentido { display:flex; padding:3px; gap:3px; margin-top:10px; background:#eef2f7; border-radius:10px; }
+  #bloqueSentido button { flex:1; padding:8px 6px; border:0; border-radius:8px; background:none; cursor:pointer; font:inherit; font-size:13px; font-weight:700; color:var(--mut); }
+  #bloqueSentido button.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.2); }
+  #bloqueSentido small { display:block; margin-top:2px; font-weight:500; font-size:11px; }
+  #rutaInfo { margin-top:10px; font-size:13px; }
+  #rutaInfo .rt { color:var(--mut); font-size:12px; margin-bottom:8px; }
+  .paradas { list-style:none; margin:0 0 0 6px; padding:0; }
+  .paradas li { position:relative; padding:0 0 8px 22px; font-size:13px; line-height:1.3; }
+  .paradas li::before { content:''; position:absolute; left:0; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--c); }
+  .paradas li::after { content:''; position:absolute; left:4px; top:16px; bottom:-4px; width:2px; background:var(--c); opacity:.35; }
+  .paradas li:last-child { padding-bottom:0; } .paradas li:last-child::after { display:none; }
+  .paradas li:first-child::before, .paradas li:last-child::before { background:var(--c); }
+  #cambio { margin-top:10px; padding:9px 12px; border-radius:10px; font-size:13px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; }
+
+  #btn { width:100%; padding:20px 12px; font:inherit; font-size:18px; font-weight:800; letter-spacing:.02em; color:#fff; background:var(--ok); border:0; border-radius:14px; cursor:pointer;
+         box-shadow:0 6px 16px rgba(22,163,74,.3); transition:transform .1s; }
+  #btn:active { transform:scale(.985); }
+  #btn:disabled { background:#e2e8f0; color:#94a3b8; box-shadow:none; cursor:not-allowed; }
+  #btn.on { background:var(--rojo); box-shadow:0 6px 16px rgba(220,38,38,.3); }
+  .segm { display:flex; padding:3px; gap:3px; background:#eef2f7; border-radius:10px; }
+  .segm button { flex:1; padding:9px 6px; border:0; border-radius:8px; background:none; cursor:pointer; font:inherit; font-size:13px; font-weight:700; color:var(--mut); }
+  .segm button.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.2); }
+  .segm button:disabled { cursor:not-allowed; opacity:.55; }
+  #gpsInfo { margin-top:8px; font-size:12px; color:var(--mut); line-height:1.4; }
+  #gpsInfo.err { color:#991b1b; }
+  #probar { margin-top:8px; padding:8px 12px; font:inherit; font-size:12px; font-weight:600; color:var(--brand); background:#fff; border:1px solid #bfdbfe; border-radius:8px; cursor:pointer; }
+  #btn { margin-top:4px; }
+  #log { margin-top:12px; font:12px ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mut); white-space:pre-line; min-height:2.6em; }
+  #minimapa { width:100%; max-width:480px; height:280px; border-radius:16px; border:1px solid var(--bord); overflow:hidden; box-shadow:var(--sombra); }
+  #minimapa, #minimapa.leaflet-container { background:#0b1220; }
+  .leaflet-control-attribution { background:rgba(15,23,42,.75) !important; color:#94a3b8; } .leaflet-control-attribution a { color:#cbd5e1; }
+  .yo { width:34px; height:34px; border-radius:50%; background:var(--brand); border:3px solid #fff; display:grid; place-items:center; box-shadow:0 2px 8px rgba(15,23,42,.45); }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="logo" id="logo"></span>
+  <div><h1>Panel del conductor</h1><small>TrafiTrack · Juliaca</small></div>
+  <div id="estado" style="flex:none"><span class="dot"></span><span id="estadoTxt">Desconectado</span></div>
+</header>
+<section class="card">
+  <div class="paso" id="bloqueCodigo" hidden>
+    <label for="codigo"><i>0</i>Código de chofer (beta cerrada)</label>
+    <input id="codigo" type="text" autocapitalize="characters" autocomplete="off" maxlength="16" placeholder="Te lo da la administración" style="width:100%;padding:12px;font:inherit;text-transform:uppercase;border:1px solid #cbd5e1;border-radius:10px">
+  </div>
+  <div class="paso">
+    <label for="empresa"><i>1</i>Empresa</label>
+    <select id="empresa"><option value="">Selecciona tu empresa…</option></select>
+  </div>
+  <div class="paso" id="bloqueMicro" hidden>
+    <label for="micro"><i>2</i>Micro disponible</label>
+    <select id="micro"></select>
+  </div>
+  <div class="paso" id="bloqueRuta" hidden>
+    <label for="ruta"><i>3</i>Ruta <span>· puedes cambiarla en cualquier momento · las rutas las define el administrador</span></label>
+    <input type="search" id="buscar" placeholder="Buscar por calle o lugar: terminal, hospital, mercado…" autocomplete="off">
+    <select id="ruta"></select>
+    <div id="bloqueSentido" hidden>
+      <button type="button" data-s="ida">Ida<small></small></button>
+      <button type="button" data-s="vuelta">Vuelta<small></small></button>
+    </div>
+    <div id="rutaInfo"></div>
+    <div id="cambio" hidden></div>
+  </div>
+  <div class="paso">
+    <label><i>4</i>Ubicación del micro</label>
+    <div id="fuente" class="segm" hidden><button type="button" data-f="gps" class="on">GPS real</button><button type="button" data-f="demo">Simulación</button><button type="button" data-f="manual">Manual</button></div>
+    <div id="gpsInfo"></div>
+    <button id="probar" type="button">Probar mi ubicación</button>
+  </div>
+  <button id="btn" disabled>INICIAR TRANSMISIÓN</button>
+  <div id="log"></div>
+</section>
+<div id="minimapa"></div>
+
+<script src="config.js"></script>
+<script src="rutas.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+const INTERVALO_MS = 3000;   // throttling: un envio cada 3 s como maximo
+const MIN_METROS = 10;       // no se envia si no se movio mas de esto
+const LATIDO_MS = 20000;     // parado: un envio cada 20 s (el servidor da de baja a los 30 s sin datos)
+
+const $ = id => document.getElementById(id);
+let fuente = 'gps';          // gps | demo | manual
+EMPRESAS.forEach(e => $('empresa').add(new Option(e.nombre, e.id)));
+let lineaMini = null, sentido = 'ida';
+function lineaElegida() { return LINEAS[$('ruta').value]; }
+// Opciones de ruta con los nombres que entrega /api/lineas; el buscador filtra por nombre de la linea o de sus paradas.
+function llenarRutas() {
+  const previa = $('ruta').value, q = sinTildes($('buscar').value.trim());
+  const rs = $('ruta');
+  rs.innerHTML = '<option value="">Selecciona la ruta…</option>';
+  Object.values(LINEAS).filter(l => !q || sinTildes(l.nombre).includes(q) || l.paradas.some(p => sinTildes(p.nombre).includes(q)))
+    .forEach(l => rs.add(new Option(`Línea ${l.id} · ${l.nombre}`, l.id)));
+  if ([...rs.options].some(o => o.value === previa)) rs.value = previa;
+  else if (previa && activo) { rs.add(new Option(`Línea ${previa} · ${LINEAS[previa].nombre}`, previa)); rs.value = previa; }   // no pierde la ruta en uso
+  if (!rs.value && q && rs.options.length === 2) rs.selectedIndex = 1;      // una sola coincidencia: se elige sola
+  if (rs.value !== previa) rutaCambiada();
+}
+function pintarSentido() {
+  const l = lineaElegida();
+  $('bloqueSentido').hidden = !l;
+  if (!l) return;
+  const color = colorLinea(l.id);
+  $('bloqueSentido').style.setProperty('--c', color);
+  $('bloqueSentido').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.s === sentido);
+    b.querySelector('small').textContent = textoSentido(l, b.dataset.s);
+  });
+}
+function pintarLineaEnMini() {
+  if (lineaMini) { mini.removeLayer(lineaMini); lineaMini = null; }
+  const l = lineaElegida();
+  pintarSentido();
+  $('rutaInfo').replaceChildren();
+  if (!l) return;
+  const ps = paradasSentido(l, sentido);
+  const t = document.createElement('div');
+  t.className = 'rt'; t.textContent = `${(l.distanciaM / 1000).toFixed(1)} km · ${ps.length} paradas`;
+  const ol = document.createElement('ol');
+  ol.className = 'paradas'; ol.style.setProperty('--c', colorLinea(l.id));
+  ps.forEach(p => { const li = document.createElement('li'); li.textContent = p.nombre; ol.appendChild(li); });
+  $('rutaInfo').append(t, ol);
+  lineaMini = L.polyline(l.trazado, { color: colorLinea(l.id), weight: 4, opacity: .85 }).addTo(mini);
+  mini.fitBounds(lineaMini.getBounds(), { padding: [10, 10] });
+}
+function actualizarBoton() { $('btn').disabled = !($('empresa').value && $('ruta').value && $('micro').value) || (betaCerrada && $('codigo').value.trim().length < 6); }
+async function cargarMicros() {
+  const emp = EMPRESAS.find(e => e.id === $('empresa').value);
+  $('bloqueRuta').hidden = !emp; $('bloqueMicro').hidden = !emp;
+  $('btn').disabled = true;
+  if (!emp) return;
+  await lineasListas;
+  try { await recargarLineas(); } catch (_) {}            // por si otro chofer creo una ruta nueva
+  llenarRutas();
+  let ocupados = new Set();
+  try { ocupados = new Set(await (await fetch('/api/micros/activos')).json()); } catch (_) {}
+  const sel = $('micro');
+  sel.innerHTML = '<option value="">Selecciona tu micro…</option>';
+  emp.micros.forEach(m => {
+    const ocupado = ocupados.has(m.id);
+    const o = new Option(`${m.nombre} · ${m.placa}${ocupado ? ' — en servicio' : ''}`, m.id);
+    o.disabled = ocupado;
+    sel.add(o);
+  });
+  actualizarBoton();
+}
+function microElegido() {
+  const emp = EMPRESAS.find(e => e.id === $('empresa').value);
+  return emp && emp.micros.find(m => m.id === $('micro').value);
+}
+$('empresa').onchange = cargarMicros;
+$('buscar').oninput = llenarRutas;
+$('ruta').onchange = rutaCambiada;
+$('micro').onchange = actualizarBoton;
+$('bloqueSentido').querySelectorAll('button').forEach(b => b.onclick = () => { sentido = b.dataset.s; rutaCambiada(); });
+
+// Cambiar de ruta o de sentido: sirve antes de salir y tambien con la transmision en marcha (no hay que detenerse).
+function rutaCambiada() {
+  pintarLineaEnMini(); actualizarBoton();
+  if (!activo) return;
+  const l = lineaElegida();
+  if (!l) return;
+  if (fuente === 'demo') reiniciarDemo();
+  enviada = null; tEnvio = 0;                          // el pasajero ve el cambio en el siguiente paquete
+  $('cambio').hidden = false;
+  $('cambio').textContent = `Ruta cambiada: Línea ${l.id} · ${etiquetaSentido(sentido)} (${textoSentido(l, sentido)})`;
+  tick();
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+// ---------- Mini-mapa ----------
+const mini = L.map('minimapa', { zoomControl: false, attributionControl: true, preferCanvas: true, minZoom: 11, maxZoom: 19 }).setView([-15.49, -70.133], 14);
+cargarCalles(mini).then(lim => { if (lim.isValid() && !lineaMini && !yo) mini.fitBounds(lim); }).catch(e => console.error('No se pudieron cargar las calles', e));
+let yo = null, circ = null;
+function verEnMini(lat, lon, precision) {
+  if (!yo) { yo = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="yo">' + LOGO_SVG + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] }) }).addTo(mini); mini.setView([lat, lon], 16); }
+  else { yo.setLatLng([lat, lon]); if (fuente !== 'manual') mini.panTo([lat, lon]); }
+  if (precision > 0) { if (!circ) circ = L.circle([lat, lon], { radius: precision, interactive: false, weight: 1, color: '#2563eb', fillOpacity: 0.08 }).addTo(mini); else circ.setLatLng([lat, lon]).setRadius(precision); }
+  else if (circ) { mini.removeLayer(circ); circ = null; }
+}
+mini.on('click', e => {                                  // modo manual
+  if (fuente !== 'manual') return;
+  ultima = { lat: e.latlng.lat, lon: e.latlng.lng };
+  verEnMini(ultima.lat, ultima.lon, 0);
+  if (activo) { gpsOk = true; pintarEstado(); enviada = null; tEnvio = 0; tick(); }
+});
+
+// ---------- Estado visual ----------
+$('logo').innerHTML = LOGO_SVG;
+let wsOk = false, gpsOk = false, activo = false;
+function pintarEstado() {
+  const e = $('estado');
+  let clase = '', txt = 'Desconectado';
+  if (activo) {
+    if (wsOk && gpsOk) { clase = 'ok'; txt = 'Transmitiendo · GPS activo'; }
+    else if (wsOk) { clase = 'warn'; txt = 'Buscando señal GPS…'; }
+    else { clase = 'warn'; txt = 'Conectando…'; }
+  }
+  e.className = clase; $('estadoTxt').textContent = txt;
+}
+
+// ---------- Transmision ----------
+let ws, watchId = null, timer, ultima = null, enviada = null, tEnvio = 0;
+function abrirWs() {
+  const cod = betaCerrada ? '?codigo=' + encodeURIComponent($('codigo').value.trim()) : '';
+  ws = new WebSocket((window.TT_WS_BASE || ((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host)) + '/ws/gps' + cod);
+  ws.onopen = () => { wsOk = true; pintarEstado(); tick(); };
+  ws.onclose = () => { wsOk = false; pintarEstado(); if (activo) setTimeout(abrirWs, 2000); };
+}
+function tick() {
+  if (!activo || !ultima || !ws || ws.readyState !== WebSocket.OPEN || !$('ruta').value) return;
+  const ahora = Date.now();
+  if (ahora - tEnvio < INTERVALO_MS - 100) return;
+  const movio = !enviada || haversine(enviada.lat, enviada.lon, ultima.lat, ultima.lon) > MIN_METROS;
+  if (!movio && ahora - tEnvio < LATIDO_MS) return;
+  const m = microElegido();
+  const paquete = { ruta: $('ruta').value, sentido, empresa: $('empresa').value, micro: m.id, lat: ultima.lat, lon: ultima.lon };
+  ws.send(JSON.stringify(paquete));
+  console.log('[GPS enviado]', new Date().toLocaleTimeString(), paquete, movio ? '' : '(latido)');
+  enviada = { ...ultima }; tEnvio = ahora;
+  $('log').textContent = `Último envío ${new Date().toLocaleTimeString()}\n${paquete.lat.toFixed(5)}, ${paquete.lon.toFixed(5)}` + (movio ? '' : ' (latido)');
+}
+function errorGps(e) {
+  console.error('[GPS error]', e.code, e.message);
+  gpsOk = false;
+  $('gpsInfo').className = 'err'; $('gpsInfo').textContent = mensajeErrorGps(e) + (e.code === 3 ? '' : ' Cambia a Manual o Simulación.');
+  if (e.code === e.PERMISSION_DENIED) { alert(mensajeErrorGps(e)); detener(); }
+  else pintarEstado();
+}
+function detener() {
+  activo = false; gpsOk = false; wsOk = false;
+  if (watchId != null) navigator.geolocation.clearWatch(watchId);
+  watchId = null; clearInterval(timer);
+  if (ws) { ws.onclose = null; ws.close(); }
+  $('btn').textContent = 'INICIAR TRANSMISIÓN'; $('btn').classList.remove('on');
+  $('empresa').disabled = false; $('micro').disabled = false; $('cambio').hidden = true; detenerDemo(); pintarEstado(); pintarFuente(); cargarMicros();
+}
+$('btn').onclick = () => {
+  if (activo) { detener(); $('log').textContent = 'Transmisión detenida.'; return; }
+  if (!microElegido() || !$('ruta').value) return alert('Primero selecciona empresa, ruta y micro.');
+  if (fuente === 'demo') return iniciarDemo();
+  if (fuente === 'manual') return iniciarManual();
+  if (!navigator.geolocation) return alert('Este dispositivo o navegador no tiene geolocalización.\nUsa el modo Manual o Simulación.');
+  if (!window.isSecureContext) return alert(AVISO_HTTPS);
+  activo = true; enviada = null; ultima = null; tEnvio = 0;
+  $('btn').textContent = 'DETENER TRANSMISIÓN'; $('btn').classList.add('on');
+  $('empresa').disabled = true; $('micro').disabled = true; $('log').textContent = ''; pintarEstado();
+  pedirWakeLock();
+  abrirWs(); pintarFuente();
+  watchId = navigator.geolocation.watchPosition(p => {
+    ultima = { lat: p.coords.latitude, lon: p.coords.longitude };
+    gpsOk = true; pintarEstado(); verEnMini(ultima.lat, ultima.lon, p.coords.accuracy);
+    $('gpsInfo').className = ''; $('gpsInfo').textContent = `GPS activo · precisión ±${Math.round(p.coords.accuracy)} m` + (p.coords.speed != null ? ` · ${Math.round(p.coords.speed * 3.6)} km/h` : '');
+    console.log('[GPS fix]', ultima, '±' + Math.round(p.coords.accuracy) + ' m');
+    tick();
+  }, errorGps, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+  timer = setInterval(tick, INTERVALO_MS);
+};
+
+// ---------- Modo demostracion: recorre el trazado de la ruta elegida (no usa el GPS) ----------
+let demoTimer = null, demoRuta = [], demoI = 0, demoDir = 1, demoFrac = 0;
+const TEXTO_FUENTE = { gps: 'Se usará el GPS de este dispositivo.', demo: 'Recorre la ruta elegida a ~30 km/h, sin GPS. Para pruebas y demostraciones.',
+                       manual: 'Toca el minimapa para ubicar tu micro donde estás (sirve para probar fuera de Juliaca).' };
+function pintarFuente() {
+  document.querySelectorAll('#fuente button').forEach(b => { b.classList.toggle('on', b.dataset.f === fuente); b.disabled = activo && b.dataset.f !== fuente; });
+  $('probar').hidden = fuente !== 'gps';
+  if (!activo) { $('gpsInfo').className = ''; $('gpsInfo').textContent = TEXTO_FUENTE[fuente]; }
+}
+document.querySelectorAll('#fuente button').forEach(b => b.onclick = () => { if (activo) return; fuente = b.dataset.f; pintarFuente(); });
+$('probar').onclick = () => {
+  if (!navigator.geolocation) { $('gpsInfo').className = 'err'; return $('gpsInfo').textContent = 'Este navegador no tiene geolocalización. Usa Manual o Simulación.'; }
+  if (!window.isSecureContext) { $('gpsInfo').className = 'err'; return $('gpsInfo').textContent = AVISO_HTTPS; }
+  $('gpsInfo').className = ''; $('gpsInfo').textContent = 'Buscando tu ubicación… acepta el permiso del navegador';
+  navigator.geolocation.getCurrentPosition(p => {
+    verEnMini(p.coords.latitude, p.coords.longitude, p.coords.accuracy); mini.setView([p.coords.latitude, p.coords.longitude], 16);
+    const d = haversine(p.coords.latitude, p.coords.longitude, JULIACA[0], JULIACA[1]);
+    $('gpsInfo').className = ''; $('gpsInfo').textContent = `Ubicación obtenida · ±${Math.round(p.coords.accuracy)} m` +
+      (d > 30000 ? ` · estás a ${Math.round(d / 1000)} km de Juliaca (los pasajeros verán tu micro allá)` : '');
+  }, e => { $('gpsInfo').className = 'err'; $('gpsInfo').textContent = mensajeErrorGps(e); }, { enableHighAccuracy: true, timeout: 15000 });
+};
+
+// ---------- Ubicacion manual: tocas el minimapa donde esta tu micro ----------
+function iniciarManual() {
+  activo = true; enviada = null; tEnvio = 0; gpsOk = !!ultima;
+  $('btn').textContent = 'DETENER TRANSMISIÓN'; $('btn').classList.add('on');
+  $('empresa').disabled = true; $('micro').disabled = true;
+  $('log').textContent = ultima ? '' : 'Toca el minimapa para ubicar tu micro.';
+  abrirWs(); pintarEstado(); pintarFuente();
+  timer = setInterval(tick, INTERVALO_MS);
+}
+
+// ---------- Modo simulacion: recorre el trazado de la ruta elegida (no usa el GPS) ----------
+function detenerDemo() { clearInterval(demoTimer); demoTimer = null; }
+// Recorre el trazado de la ruta y sentido elegidos (no usa el GPS)
+function reiniciarDemo() {
+  demoRuta = trazadoSentido(lineaElegida(), sentido).map(([lat, lon]) => ({ lat, lon }));
+  demoI = 0; demoDir = 1; demoFrac = 0;
+}
+function iniciarDemo() {
+  reiniciarDemo();
+  activo = true; enviada = null; tEnvio = 0; gpsOk = true;
+  $('btn').textContent = 'DETENER TRANSMISIÓN'; $('btn').classList.add('on');
+  $('empresa').disabled = true; $('micro').disabled = true;
+  abrirWs(); pintarEstado(); pintarFuente();
+  const PASO_M = 25;                                   // ~30 km/h cada 3 s
+  const paso = () => {
+    let resto = PASO_M;
+    while (resto > 0) {
+      const a = demoRuta[demoI], b = demoRuta[demoI + demoDir];
+      if (!b) { demoDir = -demoDir; demoFrac = 0; continue; }
+      const seg = haversine(a.lat, a.lon, b.lat, b.lon) || 0.01;
+      const quedan = seg * (1 - demoFrac);
+      if (resto < quedan) { demoFrac += resto / seg; resto = 0; }
+      else { resto -= quedan; demoI += demoDir; demoFrac = 0; }
+    }
+    const a = demoRuta[demoI], b = demoRuta[demoI + demoDir] || a;
+    ultima = { lat: a.lat + (b.lat - a.lat) * demoFrac, lon: a.lon + (b.lon - a.lon) * demoFrac };
+    verEnMini(ultima.lat, ultima.lon);
+    tick();
+  };
+  paso(); demoTimer = setInterval(paso, INTERVALO_MS);
+}
+
+// Pantalla encendida: un navegador en segundo plano frena los timers y el micro desapareceria a los 30 s
+let wakeLock = null;
+async function pedirWakeLock() { try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {} }
+document.addEventListener('visibilitychange', () => { if (activo && document.visibilityState === 'visible') pedirWakeLock(); });
+pintarFuente();
+// Simulacion y ubicacion manual son herramientas de desarrollo: en produccion el chofer solo transmite su GPS real.
+let betaCerrada = false;
+try { $('codigo').value = localStorage.getItem('tt_codigo') || ''; } catch (_) {}
+$('codigo').oninput = () => { try { localStorage.setItem('tt_codigo', $('codigo').value.trim()); } catch (_) {} actualizarBoton(); };
+fetch('/api/config').then(r => r.json()).then(c => { if (c.betaCerrada) { betaCerrada = true; $('bloqueCodigo').hidden = false; actualizarBoton(); } if (c.simulacion) { $('fuente').hidden = false; pintarFuente(); } }).catch(() => {});
+</script>
+</body>
+</html>

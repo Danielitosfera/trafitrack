@@ -1,0 +1,12 @@
+# Despliegue en Render (https://render.com): "New + > Blueprint" y elige este repositorio.
+services:
+  - type: web
+    name: trafitrack
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    envVars:
+      - key: TRAFITRACK_BETA_CERRADA
+        value: "true"                 # beta cerrada: solo transmiten los choferes con codigo (emitelo en /admin.html)
+      - key: TRAFITRACK_ADMIN_TOKEN
+        generateValue: true          # clave del administrador: verla en Environment del servicio

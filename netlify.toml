@@ -1,0 +1,19 @@
+# Netlify: sirve SOLO la web estatica (pasajero, chofer, admin). Netlify no admite WebSocket ni corre Java:
+# el servidor Java (WebSocket, modelo, admin) va aparte (Render / Oracle / VPS) y esta web le reenvia /api/*.
+# 1) Cambia TU-SERVIDOR por el dominio del servidor Java (con https).  2) En static/config.js pon window.TT_WS_BASE = 'wss://TU-SERVIDOR'.
+[build]
+  publish = "src/main/resources/static"
+  # las calles (0,4 MB comprimido) las sirve la CDN de Netlify, no tu servidor: ahorra ~6 GB de salida si entran 16000 pasajeros a la vez
+  command = "mkdir -p src/main/resources/static/mapas && cp src/main/resources/mapas/calles.geojson src/main/resources/static/mapas/calles.geojson"
+
+[[redirects]]
+  from = "/api/rutas"
+  to = "/mapas/calles.geojson"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://TU-SERVIDOR/api/:splat"
+  status = 200
+  force = true

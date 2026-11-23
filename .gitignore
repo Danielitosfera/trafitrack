@@ -1,0 +1,8 @@
+target/
+*.p12
+datos/
+*.log
+.env
+.idea/
+.vscode/
+src/main/resources/static/mapas/

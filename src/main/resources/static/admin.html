@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TrafiTrack · Administración</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#0f172a; --mut:#64748b; --bord:#e2e8f0; --fondo:#f1f5f9; --brand:#2563eb; --ok:#16a34a; --rojo:#dc2626; --ambar:#d97706;
+          --sombra:0 1px 2px rgba(15,23,42,.08), 0 8px 24px rgba(15,23,42,.10); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--ink); font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding:16px 14px 40px; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .top { display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:12px; background:var(--brand); display:grid; place-items:center; flex:none; }
+  .top h1 { margin:0; font-size:18px; line-height:1.15; } .top small { color:var(--mut); font-size:12px; } .top > div { flex:1; }
+  .card { background:#fff; border:1px solid var(--bord); border-radius:16px; padding:18px; box-shadow:var(--sombra); }
+  .card h2 { margin:0 0 12px; font-size:14px; letter-spacing:.02em; }
+  .login { max-width:380px; margin:12vh auto 0; }
+  input { width:100%; padding:12px 14px; font:inherit; font-size:15px; color:var(--ink); background:#fff; border:1px solid #cbd5e1; border-radius:10px; margin-bottom:8px; }
+  input:focus { outline:2px solid var(--brand); outline-offset:-1px; }
+  button { font:inherit; cursor:pointer; }
+  .pri { width:100%; padding:11px; font-size:14px; font-weight:700; color:#fff; background:var(--brand); border:0; border-radius:10px; }
+  .pri:disabled { opacity:.6; cursor:wait; }
+  .sec { padding:7px 12px; font-size:12px; font-weight:600; color:var(--ink); background:#fff; border:1px solid var(--bord); border-radius:8px; }
+  .del { color:var(--rojo); border-color:#fecaca; }
+  .msg { margin-top:8px; font-size:12px; line-height:1.4; color:var(--mut); } .msg.err { color:#991b1b; } .msg.ok { color:#166534; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .tile { padding:12px; border-radius:12px; background:var(--fondo); border:1px solid var(--bord); }
+  .tile b { display:block; font-size:22px; line-height:1.1; } .tile span { font-size:11px; color:var(--mut); }
+  .dosc { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px) { .dosc { grid-template-columns:1fr; } }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); padding:6px 4px; border-bottom:1px solid var(--bord); }
+  td { padding:8px 4px; border-bottom:1px solid var(--bord); vertical-align:middle; }
+  .aviso { padding:8px 10px; margin-bottom:8px; font-size:12px; line-height:1.35; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; }
+  .vacio { font-size:13px; color:var(--mut); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; }
+  .pill.si { background:#dcfce7; color:#166534; } .pill.no { background:#f1f5f9; color:var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card login" id="login">
+    <h2>Administración de TrafiTrack</h2>
+    <input type="password" id="clave" placeholder="Clave de administrador" autocomplete="current-password">
+    <button class="pri" id="entrar">Entrar</button>
+    <div class="msg" id="loginMsg">La clave se define con la variable de entorno <b>TRAFITRACK_ADMIN_TOKEN</b>. Si no se definió, el servidor imprime una temporal en su log al arrancar.</div>
+  </section>
+
+  <div id="panel" hidden class="wrap" style="max-width:none">
+    <header class="top">
+      <span class="logo" id="logo"></span>
+      <div><h1>Administración</h1><small>TrafiTrack · rutas y estado del servicio</small></div>
+      <button class="sec" id="salir">Salir</button>
+    </header>
+
+    <section class="card">
+      <h2>Estado del servicio <span class="msg" id="actualizado" style="font-weight:400"></span></h2>
+      <div class="tiles">
+        <div class="tile"><b id="tClientes">–</b><span>clientes conectados</span></div>
+        <div class="tile"><b id="tMicros">–</b><span>micros transmitiendo</span></div>
+        <div class="tile"><b id="tMem">–</b><span>memoria usada</span></div>
+        <div class="tile"><b id="tLect">–</b><span>lecturas aprendidas por el modelo</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Avisos activos (congestión detectada por el modelo)</h2>
+      <div id="avisos"></div>
+      <div id="devBox" hidden style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="pill no">solo desarrollo</span>
+        <select id="devLinea" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px"></select>
+        <button class="sec" id="devIncidente">Provocar incidente en esa línea</button>
+        <span class="msg" id="devMsg" style="margin:0"></span>
+      </div>
+    </section>
+
+    <section class="card" id="cardCodigos">
+      <h2>Códigos de chofer <span class="pill no" id="betaEstado">beta abierta</span></h2>
+      <p class="msg" style="margin-top:0">Con <b>TRAFITRACK_BETA_CERRADA=true</b> solo transmiten los choferes con un código. Emite uno por empresa y entrégalo en persona; revócalo si se filtra.</p>
+      <div style="display:flex;gap:8px"><input id="codEmpresa" placeholder="Empresa (ej. E1)" style="margin:0;flex:1"><button class="sec" id="codEmitir">Emitir código</button></div>
+      <div class="msg" id="codMsg"></div>
+      <div id="codLista"></div>
+    </section>
+
+    <div class="dosc">
+      <section class="card">
+        <h2>Crear una ruta</h2>
+        <p class="msg" style="margin-top:0">Escribe el origen y el destino (se autocompleta con los puntos de interés). El generador traza la ruta por las calles; los choferes podrán elegirla y los pasajeros la verán.</p>
+        <input type="search" id="orig" list="listaParaderos" placeholder="Origen · ej. Universidad Nacional de Juliaca" autocomplete="off">
+        <input type="search" id="dest" list="listaParaderos" placeholder="Destino · ej. Hospital Materno Infantil" autocomplete="off">
+        <datalist id="listaParaderos"></datalist>
+        <button class="pri" id="generar">Generar ruta</button>
+        <div class="msg" id="crearMsg"></div>
+        <h2 style="margin-top:18px">Rutas propias</h2>
+        <div id="propias"></div>
+      </section>
+
+      <section class="card">
+        <h2>Modelo de aprendizaje por línea</h2>
+        <table><thead><tr><th>Línea</th><th>Vel. esperada</th><th>Lecturas</th><th>Aprendida</th></tr></thead><tbody id="modelo"></tbody></table>
+        <p class="msg">La velocidad esperada alimenta el tiempo de llegada (ETA) que ve el pasajero. Se actualiza sola con cada posición que reporta un micro.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="rutas.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('logo').innerHTML = LOGO_SVG;
+let clave = null, timer = null;
+try { clave = sessionStorage.getItem('tt_admin'); } catch (_) {}
+
+async function api(ruta, opciones = {}) {
+  const r = await fetch(ruta, { ...opciones, headers: { 'X-Admin-Token': clave || '', 'Content-Type': 'application/json' } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 || r.status === 429) { salir(j.error); throw new Error(j.error); }
+  if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+  return j;
+}
+function mostrar(ok) { $('login').hidden = ok; $('panel').hidden = !ok; }
+function salir(motivo) {
+  clearInterval(timer); clave = null;
+  try { sessionStorage.removeItem('tt_admin'); } catch (_) {}
+  mostrar(false);
+  if (motivo) { $('loginMsg').textContent = motivo; $('loginMsg').className = 'msg err'; }
+}
+$('salir').onclick = () => salir();
+async function entrar() {
+  clave = $('clave').value.trim();
+  try {
+    await api('/api/admin/login', { method: 'POST' });
+    try { sessionStorage.setItem('tt_admin', clave); } catch (_) {}
+    $('clave').value = ''; iniciar();
+  } catch (_) {}
+}
+$('entrar').onclick = entrar;
+$('clave').onkeydown = e => { if (e.key === 'Enter') entrar(); };
+
+function celda(t) { const td = document.createElement('td'); td.textContent = t; return td; }
+async function actualizar() {
+  const e = await api('/api/admin/estado');
+  $('tClientes').textContent = e.clientesConectados;
+  $('tMicros').textContent = e.microsActivos;
+  $('tMem').textContent = `${e.memoriaMB} / ${e.memoriaMaxMB} MB`;
+  $('tLect').textContent = e.modelo.lecturasTotales;
+  $('actualizado').textContent = '· ' + new Date().toLocaleTimeString();
+  $('avisos').replaceChildren(...(e.eventos.length ? e.eventos.map(v => {
+    const d = document.createElement('div'); d.className = 'aviso';
+    d.textContent = `⚠ Línea ${v.linea} (${v.sentido}): ${v.descripcion}`; return d;
+  }) : [Object.assign(document.createElement('div'), { className: 'vacio', textContent: 'Sin incidentes: el servicio fluye con normalidad.' })]));
+  $('modelo').replaceChildren(...Object.entries(e.modelo.lineas).map(([id, m]) => {
+    const tr = document.createElement('tr');
+    const ap = document.createElement('td'), p = document.createElement('span');
+    p.className = 'pill ' + (m.aprendida ? 'si' : 'no'); p.textContent = m.aprendida ? 'sí' : 'aprendiendo'; ap.appendChild(p);
+    tr.append(celda('Línea ' + id), celda(m.velEtaKmh + ' km/h'), celda(m.lecturas), ap);
+    return tr;
+  }));
+  $('propias').replaceChildren(...(e.rutasPropias.length ? e.rutasPropias.map(r => {
+    const f = document.createElement('div');
+    f.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord);font-size:13px';
+    const t = document.createElement('div'); t.style.flex = '1'; t.textContent = `${r.id} · ${r.nombre} (${r.km} km)`;
+    const b = document.createElement('button'); b.className = 'sec del'; b.textContent = 'Eliminar';
+    b.onclick = async () => { if (!confirm(`¿Eliminar la ruta ${r.id}? Los micros que la usan quedarán sin ruta registrada.`)) return;
+      try { await api('/api/admin/lineas/' + encodeURIComponent(r.id), { method: 'DELETE' }); actualizar(); } catch (err) { mensaje(err.message, 'err'); } };
+    f.append(t, b); return f;
+  }) : [Object.assign(document.createElement('div'), { className: 'vacio', textContent: 'Aún no hay rutas propias.' })]));
+}
+
+// ---- codigos de chofer (beta cerrada)
+async function cargarCodigos() {
+  const j = await api('/api/admin/codigos');
+  $('betaEstado').textContent = j.cerrada ? 'beta cerrada ACTIVA' : 'beta abierta (códigos sin efecto)';
+  $('betaEstado').className = 'pill ' + (j.cerrada ? 'si' : 'no');
+  const e = Object.entries(j.codigos);
+  $('codLista').replaceChildren(...(e.length ? e.map(([cod, emp]) => {
+    const f = document.createElement('div');
+    f.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bord);font-size:13px';
+    const t = document.createElement('div'); t.style.cssText = 'flex:1;font-family:monospace'; t.textContent = `${cod} · ${emp}`;
+    const b = document.createElement('button'); b.className = 'sec del'; b.textContent = 'Revocar';
+    b.onclick = async () => { if (!confirm(`¿Revocar ${cod}? El chofer dejará de transmitir de inmediato.`)) return;
+      try { await api('/api/admin/codigos/' + encodeURIComponent(cod), { method: 'DELETE' }); cargarCodigos(); } catch (err) { $('codMsg').textContent = err.message; } };
+    f.append(t, b); return f;
+  }) : [Object.assign(document.createElement('div'), { className: 'vacio', textContent: 'Aún no hay códigos emitidos.' })]));
+}
+$('codEmitir').onclick = async () => {
+  try { const j = await api('/api/admin/codigos', { method: 'POST', body: JSON.stringify({ empresa: $('codEmpresa').value.trim() }) });
+    $('codMsg').textContent = `Código para ${j.empresa}: ${j.codigo}`; $('codMsg').className = 'msg ok'; $('codEmpresa').value = ''; cargarCodigos();
+  } catch (e) { $('codMsg').textContent = e.message; $('codMsg').className = 'msg err'; }
+};
+
+// ---- crear rutas
+const paraderosPorNombre = new Map();
+function mensaje(t, cls) { $('crearMsg').textContent = t; $('crearMsg').className = 'msg ' + (cls || ''); }
+function resolverPunto(txt) {
+  txt = txt.trim();
+  if (paraderosPorNombre.has(txt)) return paraderosPorNombre.get(txt);
+  const q = sinTildes(txt), c = q ? [...paraderosPorNombre.keys()].filter(n => sinTildes(n).includes(q)) : [];
+  return c.length === 1 ? paraderosPorNombre.get(c[0]) : null;
+}
+fetch('/api/paraderos').then(r => r.json()).then(ps => {
+  ps.filter(p => p.lat > -15.55 && p.lat < -15.40 && p.lon > -70.20 && p.lon < -70.00)
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).forEach(p => {
+      let n = p.nombre;
+      if (paraderosPorNombre.has(n)) n = `${p.nombre} (${p.tipo.toLowerCase()} ${String(p.id).slice(-4)})`;
+      paraderosPorNombre.set(n, p.id);
+      const o = document.createElement('option'); o.value = n; $('listaParaderos').appendChild(o);
+    });
+}).catch(() => {});
+$('generar').onclick = async () => {
+  const o = resolverPunto($('orig').value), d = resolverPunto($('dest').value);
+  if (!o || !d) return mensaje('Escribe y elige el origen y el destino de la lista (deben coincidir con un punto de interés).', 'err');
+  $('generar').disabled = true; mensaje('Generando la ruta por las calles…');
+  try {
+    const j = await api('/api/admin/lineas', { method: 'POST', body: JSON.stringify({ origen: o, destino: d }) });
+    mensaje(`Ruta creada: ${j.id} · ${j.nombre} (${(j.distanciaM / 1000).toFixed(1)} km, ${j.paradas.length} paradas).`, 'ok');
+    $('orig').value = ''; $('dest').value = ''; actualizar();
+  } catch (e) { mensaje(e.message, 'err'); }
+  $('generar').disabled = false;
+};
+
+// Herramienta de demostracion: solo si el servidor corre en modo dev
+fetch('/api/config').then(r => r.json()).then(c => {
+  if (!c.simulacion) return;
+  $('devBox').hidden = false;
+  lineasListas.then(() => Object.values(LINEAS).filter(l => !String(l.id).startsWith('P')).forEach(l => $('devLinea').add(new Option('Línea ' + l.id, l.id))));
+}).catch(() => {});
+$('devIncidente').onclick = async () => {
+  try { const j = await api('/api/admin/dev/incidente/' + encodeURIComponent($('devLinea').value), { method: 'POST' }); $('devMsg').textContent = j.descripcion + '. El modelo lo detectará en ~1 min.'; }
+  catch (e) { $('devMsg').textContent = e.message; }
+};
+
+function iniciar() { mostrar(true); actualizar().catch(() => {}); cargarCodigos().catch(() => {}); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) actualizar().catch(() => {}); }, 5000); }
+if (clave) api('/api/admin/login', { method: 'POST' }).then(iniciar).catch(() => {});
+</script>
+</body>
+</html>

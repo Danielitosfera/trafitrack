@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>TrafiTrack · Juliaca</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --ink:#0f172a; --mut:#64748b; --bord:#e2e8f0; --fondo:#f8fafc; --card:#fff; --brand:#2563eb; --ok:#16a34a;
+          --sombra:0 1px 2px rgba(15,23,42,.08), 0 8px 24px rgba(15,23,42,.14); }
+  * { box-sizing:border-box; }
+  html, body, #mapa { height:100%; margin:0; }
+  #mapa, .leaflet-container { background:#0b1220; }          /* fondo oscuro: no hay teselas, las calles se pintan encima */
+  .leaflet-control-attribution { background:rgba(15,23,42,.75) !important; color:#94a3b8; } .leaflet-control-attribution a { color:#cbd5e1; }
+  body { font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--ink); background:#e5e7eb; }
+  button { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+
+  /* ---------- Panel lateral ---------- */
+  #panel { position:absolute; z-index:1000; top:16px; left:16px; bottom:16px; width:384px; display:flex; flex-direction:column;
+           background:var(--card); border-radius:16px; box-shadow:var(--sombra); overflow:hidden; transition:transform .25s ease; }
+  body.cerrado #panel { transform:translateX(calc(-100% - 32px)); }
+  .cab { padding:16px 16px 12px; border-bottom:1px solid var(--bord); }
+  .marca { display:flex; align-items:center; gap:10px; }
+  .logo { width:38px; height:38px; border-radius:11px; background:var(--brand); display:grid; place-items:center; flex:none; }
+  .marca h1 { margin:0; font-size:17px; letter-spacing:-.2px; line-height:1.15; }
+  .marca small { color:var(--mut); font-size:12px; }
+  .marca > div { flex:1; min-width:0; }
+  .icb { width:34px; height:34px; border-radius:10px; border:1px solid var(--bord); background:#fff; cursor:pointer; font-size:15px; color:var(--mut); }
+  .icb:hover { background:var(--fondo); color:var(--ink); }
+  .stats { display:flex; gap:8px; margin-top:12px; }
+  .stat { flex:1; padding:8px 10px; border-radius:10px; background:var(--fondo); border:1px solid var(--bord); }
+  .stat b { display:block; font-size:18px; line-height:1.1; }
+  .stat span { font-size:11px; color:var(--mut); }
+  #buscar { width:100%; margin-top:10px; padding:10px 12px; font:inherit; font-size:14px; color:var(--ink); background:#fff;
+            border:1px solid var(--bord); border-radius:10px; }
+  #buscar:focus { outline:2px solid var(--brand); outline-offset:-1px; }
+
+  .ubi { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; padding:8px 10px; border-radius:10px; font-size:12px; line-height:1.35;
+         background:var(--fondo); border:1px solid var(--bord); color:var(--mut); }
+  .ubi .pt { width:9px; height:9px; border-radius:50%; background:#cbd5e1; flex:none; }
+  .ubi.ok { color:#166534; background:#f0fdf4; border-color:#bbf7d0; } .ubi.ok .pt { background:var(--ok); }
+  .ubi.warn { color:#92400e; background:#fffbeb; border-color:#fde68a; } .ubi.warn .pt { background:#f59e0b; }
+  .ubi.err { color:#991b1b; background:#fef2f2; border-color:#fecaca; } .ubi.err .pt { background:#dc2626; }
+  .ubi span:nth-child(2) { flex:1; }
+  .ubi button { flex:none; padding:5px 9px; font-size:12px; font-weight:600; border:1px solid currentColor; border-radius:8px; background:#fff; cursor:pointer; color:var(--brand); }
+  #cerca { display:flex; align-items:center; gap:10px; width:calc(100% - 20px); margin:10px 10px 0; padding:10px 12px; text-align:left; cursor:pointer;
+           border:1px solid var(--bord); border-left:4px solid var(--c); border-radius:12px; background:#fff; }
+  #cerca:hover { background:var(--fondo); }
+  #cerca .ic { width:34px; height:34px; border-radius:50%; background:var(--c); display:grid; place-items:center; flex:none; }
+  #cerca small { display:block; font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--mut); }
+  #cerca b { display:block; font-size:13px; } #cerca span.d { font-size:12px; color:var(--mut); }
+  #avisos { padding:8px 10px 0; background:var(--fondo); border-bottom:1px solid var(--bord); }
+  .aviso { display:block; width:100%; margin:0 0 8px; padding:8px 10px; text-align:left; font:inherit; font-size:12px; line-height:1.35; cursor:pointer;
+           color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; }
+  .aviso:hover { background:#fef3c7; }
+  #toast { position:absolute; z-index:1100; left:50%; bottom:24px; transform:translateX(-50%); max-width:min(92vw,460px); padding:10px 16px; border-radius:12px;
+           background:#0f172a; color:#fff; font-size:13px; box-shadow:var(--sombra); }
+  .sim-tag { display:inline-block; margin-left:6px; padding:0 5px; border-radius:6px; font-size:9px; font-weight:800; letter-spacing:.05em; vertical-align:middle;
+             background:#e0e7ff; color:#3730a3; }
+  #lineas { list-style:none; margin:0; padding:10px; overflow-y:auto; flex:1; background:var(--fondo); overscroll-behavior:contain; }
+  .vacio-b { padding:24px 8px; text-align:center; color:var(--mut); font-size:14px; }
+  .linea { margin:0 0 8px; background:var(--card); border:1px solid var(--bord); border-radius:12px; overflow:hidden; }
+  .linea.abierta { border-color:var(--c); box-shadow:0 0 0 1px var(--c); }
+  .lh { width:100%; display:flex; align-items:center; gap:12px; padding:12px; background:none; border:0; cursor:pointer; text-align:left; }
+  .lh:hover { background:var(--fondo); }
+  .num { width:36px; height:36px; border-radius:50%; background:var(--c); color:#fff; font-weight:800; font-size:15px; display:grid; place-items:center; flex:none; }
+  .lt { flex:1; min-width:0; }
+  .lt small { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }
+  .lt b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13.5px; line-height:1.3; font-weight:600; }
+  .est { display:flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:var(--ok); white-space:nowrap; }
+  .est i { width:7px; height:7px; border-radius:50%; background:var(--ok); }
+  .linea.vacia .est { color:var(--mut); font-weight:500; }
+  .linea.vacia .est i { background:#cbd5e1; }
+  .chev { width:16px; height:16px; flex:none; color:var(--mut); transition:transform .2s; }
+  .linea.abierta .chev { transform:rotate(180deg); }
+  .lb { display:none; padding:0 12px 12px; }
+  .linea.abierta .lb { display:block; }
+
+  .seg { display:flex; padding:3px; gap:3px; background:#eef2f7; border-radius:10px; }
+  .seg button { flex:1; padding:7px 6px; border:0; border-radius:8px; background:none; cursor:pointer; font-size:13px; font-weight:600; color:var(--mut); }
+  .seg button.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.18); }
+  .tray { margin:10px 2px 8px; font-size:12px; color:var(--mut); }
+  .tray b { color:var(--ink); font-weight:600; }
+  .paradas { list-style:none; margin:0 0 4px 6px; padding:0; }
+  .paradas li { position:relative; padding:0 0 9px 22px; font-size:13px; line-height:1.3; }
+  .paradas li::before { content:''; position:absolute; left:0; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--c); }
+  .paradas li::after { content:''; position:absolute; left:4px; top:16px; bottom:-4px; width:2px; background:var(--c); opacity:.35; }
+  .paradas li:last-child { padding-bottom:0; }
+  .paradas li:last-child::after { display:none; }
+  .paradas li:first-child::before, .paradas li:last-child::before { background:var(--c); }
+  .sub-t { margin:14px 2px 6px; font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--mut); }
+  .micros { list-style:none; margin:0; padding:0; }
+  .sin { padding:10px 4px; font-size:13px; color:var(--mut); }
+  .mi { display:flex; align-items:center; gap:10px; padding:9px 10px; margin-bottom:6px; border:1px solid var(--bord); border-radius:10px; cursor:pointer; background:#fff; }
+  .mi:hover { background:var(--fondo); }
+  .mi.sel { border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, #fff); }
+  .mi .ic { width:34px; height:34px; border-radius:50%; background:var(--c); display:grid; place-items:center; flex:none; }
+  .mi .info { flex:1; min-width:0; }
+  .mi .n { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mi .d { font-size:11.5px; color:var(--mut); margin-top:1px; line-height:1.35; }
+  .mi .v { text-align:right; font-size:18px; font-weight:800; line-height:1; color:var(--ink); }
+  .mi .v small { display:block; margin-top:2px; font-size:10px; font-weight:600; color:var(--mut); }
+
+  /* ---------- Controles flotantes ---------- */
+  #abrir { position:absolute; z-index:1000; top:16px; left:16px; display:none; height:44px; padding:0 16px 0 12px; border:0; border-radius:12px;
+           background:#fff; box-shadow:var(--sombra); cursor:pointer; font-size:14px; font-weight:600; align-items:center; gap:8px; }
+  body.cerrado #abrir { display:flex; }
+  #abrir .logo { width:26px; height:26px; border-radius:8px; }
+  #abrir .logo svg { width:16px; height:16px; }
+  #estado { position:absolute; z-index:1000; top:16px; right:16px; margin-right:52px; padding:8px 12px; border-radius:20px; font-size:12px; font-weight:600;
+            background:#fff; box-shadow:var(--sombra); display:flex; align-items:center; gap:6px; }
+  #estado i { width:8px; height:8px; border-radius:50%; background:#f59e0b; }
+  #estado.ok i { background:var(--ok); }
+  #btnUbic { position:absolute; z-index:1000; right:16px; bottom:28px; width:48px; height:48px; border-radius:50%; border:0; background:#fff;
+             box-shadow:var(--sombra); cursor:pointer; display:grid; place-items:center; }
+  #btnUbic:active { transform:scale(.95); }
+
+  /* ---------- Marcadores ---------- */
+  .mk { position:relative; width:34px; height:34px; }
+  .mk .c { width:34px; height:34px; border-radius:50%; background:var(--c); border:3px solid #fff; box-shadow:0 2px 8px rgba(15,23,42,.45); display:grid; place-items:center; }
+  .mk.sel .c { box-shadow:0 0 0 4px rgba(37,99,235,.35), 0 2px 8px rgba(15,23,42,.45); }
+  .mk .v { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:2px; white-space:nowrap; padding:1px 6px; border-radius:8px;
+           background:#fff; color:var(--ink); font:700 11px Inter,system-ui,sans-serif; box-shadow:0 1px 4px rgba(15,23,42,.35); }
+  .flecha div { font-size:12px; line-height:12px; text-align:center; color:var(--c); text-shadow:0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff; }
+  .parada { width:22px; height:22px; border-radius:50%; background:#fff; color:var(--ink); border:2.5px solid var(--c);
+            font:800 11px/17px Inter,system-ui,sans-serif; text-align:center; box-shadow:0 1px 4px rgba(15,23,42,.4); }
+  .yo-pt { width:16px; height:16px; border-radius:50%; background:#2563eb; border:3px solid #fff; box-shadow:0 0 0 6px rgba(37,99,235,.25); }
+  .leaflet-tooltip.eta { background:#fff; color:var(--ink); border:0; border-radius:10px; box-shadow:var(--sombra); font:13px/1.45 Inter,system-ui,sans-serif; padding:8px 10px; }
+  .leaflet-tooltip.eta:before { display:none; }
+
+  @media (max-width:760px) {
+    #panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; height:56vh; }
+    body.cerrado #panel { transform:translateY(calc(100% + 16px)); }
+    #abrir { top:auto; bottom:16px; left:12px; }
+    #btnUbic { bottom:calc(56vh + 20px); }
+    body.cerrado #btnUbic { bottom:76px; }
+    #estado { top:12px; right:12px; margin-right:0; }
+  }
+</style>
+</head>
+<body>
+<div id="estado"><i></i><span>Conectando…</span></div>
+<div id="mapa"></div>
+<div id="toast" hidden></div>
+<button id="abrir" aria-label="Mostrar líneas y micros"><span class="logo" id="logoMini"></span>Líneas</button>
+<aside id="panel">
+  <div class="cab">
+    <div class="marca">
+      <span class="logo" id="logo"></span>
+      <div><h1>TrafiTrack</h1><small>Micros en vivo · Juliaca</small><span class="sim-tag" id="devTag" hidden>DEV · SIMULACIÓN</span></div>
+      <button id="cerrar" class="icb" title="Ocultar panel" aria-label="Ocultar panel">‹</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="cuenta">0</b><span>micros en ruta</span></div>
+      <div class="stat"><b id="nLineas">0</b><span>líneas</span></div>
+    </div>
+    <div class="ubi" id="ubi"><span class="pt"></span><span id="ubiTxt">Buscando tu ubicación…</span><button id="ubiBtn" type="button">Fijar en el mapa</button><button id="ubiIp" type="button" hidden title="Usa tu IP para ubicarte (envía tu IP a ipwho.is). Es aproximada.">Ubicación aproximada por internet</button></div>
+    <input id="buscar" type="search" placeholder="Buscar línea o lugar…" autocomplete="off">
+  </div>
+  <div id="avisos" hidden></div>
+  <button id="cerca" hidden><span class="ic" id="cIc"></span><div><small>Micro más cercano a ti</small><b id="cN"></b><span class="d" id="cD"></span></div></button>
+  <ul id="lineas"></ul>
+</aside>
+<button id="btnUbic" title="Mi ubicación" aria-label="Mi ubicación">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+</button>
+
+<script src="config.js"></script>
+<script src="rutas.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DURACION_ANIM_MS = 3000;
+const VELOCIDAD_ETA_KMH = 25;      // ETA por defecto mientras el modelo no ha aprendido la linea
+const $ = id => document.getElementById(id);
+$('logo').innerHTML = LOGO_SVG; $('logoMini').innerHTML = LOGO_SVG;
+
+const LIMITES_JULIACA = [[-15.55, -70.20], [-15.40, -70.00]];
+const mapa = L.map('mapa', { minZoom: 11, maxZoom: 19, zoomControl: false, preferCanvas: true })
+  .setView([-15.4900, -70.1330], 14);
+L.control.zoom({ position: 'topright' }).addTo(mapa);
+// Mapa propio: las calles del GeoJSON. Al cargar se encuadra la ciudad, salvo que ya haya ubicacion o una linea abierta.
+cargarCalles(mapa).then(lim => { if (lim.isValid() && !centrado && !abierta && !miPos) mapa.fitBounds(lim, margenes()); })
+  .catch(e => console.error('No se pudieron cargar las calles', e));
+
+// ---------- Panel desplegable ----------
+function panel(abierto) { document.body.classList.toggle('cerrado', !abierto); }
+$('cerrar').onclick = () => panel(false);
+$('abrir').onclick = () => panel(true);
+
+// ---------- Utilidades ----------
+function haversine(lat1, lon1, lat2, lon2) {           // metros
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+// ETA con la velocidad que el modelo del servidor aprendio para esa linea y franja horaria (25 km/h mientras no hay datos)
+let aprendida = {};
+const velEta = m => aprendida[m.info.ruta] || VELOCIDAD_ETA_KMH;
+const minutos = (d, kmh) => Math.max(1, Math.round(d / (kmh * 1000 / 60)));
+const fmtDist = d => d >= 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d) + ' m';
+const fmtVel = v => v == null ? '—' : String(Math.round(v));
+const poner = (el, v) => { if (el._v !== v) { el._v = v; el.textContent = v; } };   // no toca el DOM si no cambio
+
+// ---------- Ubicacion del pasajero ----------
+// GPS real con avisos claros; si no esta disponible (PC, permiso, fuera de Juliaca) se puede fijar a mano en el mapa.
+let miPos = null, miMarker = null, miCirculo = null, watchId = null, manual = false, fijando = false, centrado = false, lejos = false;
+let toastT = null;
+function toast(t, ms = 5000) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, ms); }
+function pintarUbi(txt, cls) {
+  $('ubiTxt').textContent = txt;
+  $('ubi').className = 'ubi ' + (cls || '');
+  $('ubiBtn').textContent = manual ? 'Usar GPS' : fijando ? 'Cancelar' : 'Fijar en el mapa';
+  $('ubiIp').hidden = cls !== 'err';                    // solo se ofrece cuando el GPS no funciona
+}
+function ponerMarcador(lat, lon, precision) {
+  miPos = { lat, lon };
+  lejos = haversine(lat, lon, JULIACA[0], JULIACA[1]) > 30000;
+  if (!miMarker) {
+    miMarker = L.marker([lat, lon], { zIndexOffset: 500, keyboard: false,
+      icon: L.divIcon({ className: '', html: '<div class="yo-pt"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }) }).addTo(mapa);
+    miMarker.on('dragend', () => { const p = miMarker.getLatLng(); ponerMarcador(p.lat, p.lng, 0); });
+  } else miMarker.setLatLng([lat, lon]);
+  manual ? miMarker.dragging.enable() : miMarker.dragging.disable();
+  if (precision > 0 && !manual) {
+    if (!miCirculo) miCirculo = L.circle([lat, lon], { radius: precision, interactive: false, weight: 1, color: '#2563eb', fillOpacity: 0.08 }).addTo(mapa);
+    else miCirculo.setLatLng([lat, lon]).setRadius(precision);
+  } else if (miCirculo) { mapa.removeLayer(miCirculo); miCirculo = null; }
+  pedirRefresco();
+}
+function textoLejos() { return `Estás a ${Math.round(haversine(miPos.lat, miPos.lon, JULIACA[0], JULIACA[1]) / 1000)} km de Juliaca: no verás distancias reales. Fija tu ubicación en el mapa para probar.`; }
+function fijarGps(p) {
+  if (manual) return;                                   // una lectura tardia del GPS no pisa la ubicacion manual
+  ponerMarcador(p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+  if (lejos) pintarUbi(textoLejos(), 'warn');
+  else {
+    pintarUbi(`Ubicación activa · precisión ±${Math.round(p.coords.accuracy)} m`, 'ok');
+    if (!centrado) { centrado = true; mapa.flyTo([miPos.lat, miPos.lon], 15, { duration: 0.8 }); }
+  }
+}
+function errorUbi(e) {
+  if (manual) return;
+  pintarUbi(mensajeErrorGps(e) + (e.code === 3 ? '' : ' Puedes fijarla en el mapa.'), e.code === 3 ? 'warn' : 'err');
+}
+function iniciarGps() {
+  manual = false; fijando = false; mapa.getContainer().style.cursor = '';
+  if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  if (!navigator.geolocation) return pintarUbi('Este navegador no tiene geolocalización. Fija tu ubicación en el mapa.', 'err');
+  if (!window.isSecureContext) return pintarUbi(AVISO_HTTPS + ' O fíjala en el mapa.', 'err');
+  pintarUbi('Buscando tu ubicación… acepta el permiso del navegador', '');
+  watchId = navigator.geolocation.watchPosition(fijarGps, errorUbi, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+}
+$('ubiBtn').onclick = () => {
+  if (manual || fijando) return iniciarGps();           // volver al GPS / cancelar
+  fijando = true;
+  mapa.getContainer().style.cursor = 'crosshair';
+  pintarUbi('Toca en el mapa el lugar donde estás', 'warn');
+  toast('Toca en el mapa el lugar donde estás');
+};
+// Alternativa sin GPS (PC, Brave...): ubicacion aproximada por la IP. Es opcional porque envia la IP a un servicio externo.
+$('ubiIp').onclick = async () => {
+  $('ubiIp').disabled = true;
+  try {
+    const r = await (await fetch('https://ipwho.is/?fields=success,latitude,longitude,city')).json();
+    if (!r.success) throw new Error('sin datos');
+    if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    manual = true; fijando = false;
+    ponerMarcador(r.latitude, r.longitude, 0);
+    pintarUbi(`Ubicación aproximada por internet (${r.city || 'tu zona'}) · arrastra el punto azul para afinarla`, 'ok');
+    if (!lejos) mapa.flyTo([r.latitude, r.longitude], 15, { duration: 0.8 });
+  } catch (e) { toast('No se pudo obtener la ubicación por internet. Usa «Fijar en el mapa».'); }
+  $('ubiIp').disabled = false;
+};
+$('btnUbic').onclick = () => {
+  if (miPos) mapa.flyTo([miPos.lat, miPos.lon], Math.max(mapa.getZoom(), 16), { duration: 0.8 });
+  else iniciarGps();                                    // vuelve a pedir el permiso
+};
+iniciarGps();
+
+// ---------- Estado ----------
+// micros[id] = { marker, from, to, actual, t0, vel, color, info, li, el }
+const micros = {};
+// grupos[idLinea] = { id, li, cnt, est, ul, sin, tray, paradas, seg, texto }
+const grupos = {};
+let seleccionada = null;     // id del micro resaltado
+let abierta = null;          // id de la linea desplegada
+let sentidoVista = 'ida';
+
+const BUS = '<svg viewBox="0 0 32 32" width="%s" height="%s" aria-hidden="true"><rect x="5" y="4" width="22" height="19" rx="5" fill="#fff"/><rect x="8" y="8" width="16" height="7" rx="1.5" fill="%c"/><circle cx="10.5" cy="19" r="1.8" fill="%c"/><circle cx="21.5" cy="19" r="1.8" fill="%c"/><rect x="8" y="24" width="4" height="4" rx="1" fill="#fff"/><rect x="20" y="24" width="4" height="4" rx="1" fill="#fff"/></svg>';
+const busSvg = (tam, c) => BUS.replace(/%s/g, tam).replace(/%c/g, c);
+const iconoMicro = (m, sel) => L.divIcon({ className: '', iconSize: [34, 34], iconAnchor: [17, 17],
+  html: `<div class="mk${sel ? ' sel' : ''}" style="--c:${m.color}"><div class="c">${busSvg(20, m.color)}</div><span class="v">${fmtVel(m.vel)} km/h</span></div>` });
+
+const nombreLinea = id => LINEAS[id] ? `Línea ${id}` : `Ruta ${id}`;
+function descSentido(info) {
+  const l = LINEAS[info.ruta];
+  return l ? `${etiquetaSentido(info.sentido)} · ${textoSentido(l, info.sentido)}` : etiquetaSentido(info.sentido);
+}
+function titulo(info) { return info.micro ? `${info.nombreMicro} · ${nombreEmpresa(info.empresa)}` : nombreRuta(info.ruta); }
+const distA = m => (!miPos || lejos) ? Infinity : haversine(miPos.lat, miPos.lon, m.actual.lat, m.actual.lon);
+function textoEta(id) {
+  const m = micros[id];
+  const cab = `<b>${esc(titulo(m.info))}</b>${m.info.placa ? ' · ' + esc(m.info.placa) : ''}<br>${esc(nombreLinea(m.info.ruta))} · ${esc(descSentido(m.info))}<br>${esc(fmtVel(m.vel))} km/h<br>`;
+  const d = distA(m);
+  if (!isFinite(d)) return cab + (miPos ? 'Fija tu ubicación en Juliaca (panel) para ver la distancia.' : 'Activa tu ubicación para ver la distancia.');
+  return `${cab}${esc(fmtDist(d))} · ~${minutos(d, velEta(m))} min`;
+}
+
+// ---------- Lineas desplegables ----------
+const CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>';
+function crearGrupo(id) {
+  const l = LINEAS[id];
+  const li = document.createElement('li');
+  li.className = 'linea vacia';
+  li.style.setProperty('--c', colorLinea(id));
+  li.innerHTML = `<button class="lh" aria-expanded="false"><span class="num"></span>
+      <span class="lt"><small></small><b></b></span><span class="est"><i></i><span></span></span>${CHEV}</button>
+    <div class="lb"><div class="seg"><button data-s="ida">Ida</button><button data-s="vuelta">Vuelta</button></div>
+      <div class="tray"></div><ol class="paradas"></ol>
+      <div class="sub-t">En circulación</div><ul class="micros"></ul><div class="sin">Ningún micro circulando en esta línea.</div></div>`;
+  li.querySelector('.num').textContent = id;
+  li.querySelector('small').textContent = nombreLinea(id);
+  li.querySelector('b').textContent = l ? l.nombre : 'Ruta no registrada';
+  const g = { id, li, est: li.querySelector('.est span'), ul: li.querySelector('.micros'), sin: li.querySelector('.sin'),
+              tray: li.querySelector('.tray'), paradas: li.querySelector('.paradas'),
+              texto: sinTildes(nombreLinea(id) + ' ' + (l ? l.nombre + ' ' + l.paradas.map(p => p.nombre).join(' ') : '')) };
+  li.querySelectorAll('.seg button').forEach(b => b.onclick = () => { sentidoVista = b.dataset.s; verSentido(g); });
+  if (!l) { li.querySelector('.seg').hidden = true; g.tray.textContent = 'Esta ruta no está en el catálogo de líneas.'; }
+  li.querySelector('.lh').onclick = () => alternarGrupo(id);
+  $('lineas').appendChild(li);
+  grupos[id] = g;
+  return g;
+}
+const grupoDe = id => grupos[id] || crearGrupo(id);
+
+// Ida / Vuelta: recorrido en el mapa + paradas en orden
+function verSentido(g) {
+  const l = LINEAS[g.id];
+  g.li.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.s === sentidoVista));
+  if (!l) return;
+  g.tray.innerHTML = '';
+  const t = document.createElement('b'); t.textContent = textoSentido(l, sentidoVista);
+  g.tray.append(t, ` · ${l.paradas.length} paradas · ${(l.distanciaM / 1000).toFixed(1)} km`);
+  g.paradas.replaceChildren(...paradasSentido(l, sentidoVista).map(p => { const i = document.createElement('li'); i.textContent = p.nombre; return i; }));
+  const b = mostrarLinea(g.id, sentidoVista);
+  if (b) mapa.fitBounds(b, margenes());
+}
+function margenes() {
+  const movil = innerWidth <= 760;
+  return { paddingTopLeft: [movil || document.body.classList.contains('cerrado') ? 30 : $('panel').offsetWidth + 50, 70],
+           paddingBottomRight: [30, movil ? innerHeight * 0.56 + 20 : 30] };
+}
+
+function abrirGrupo(id, sentido) {
+  if (abierta && grupos[abierta] && abierta !== id) cerrarVisual(abierta);
+  abierta = id;
+  sentidoVista = sentido || 'ida';
+  const g = grupoDe(id);
+  g.li.classList.add('abierta');
+  g.li.querySelector('.lh').setAttribute('aria-expanded', 'true');
+  verSentido(g);
+  aplicarFoco();
+  setTimeout(() => g.li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+}
+function cerrarVisual(id) {
+  grupos[id].li.classList.remove('abierta');
+  grupos[id].li.querySelector('.lh').setAttribute('aria-expanded', 'false');
+}
+function alternarGrupo(id) {
+  if (abierta === id) { cerrarVisual(id); abierta = null; mostrarLinea(null); aplicarFoco(); }
+  else abrirGrupo(id, 'ida');
+}
+// Con una linea abierta, los micros de las demas lineas se atenuan en el mapa.
+function aplicarFoco() {
+  for (const id in micros) micros[id].marker.setOpacity(abierta && micros[id].info.ruta !== abierta ? 0.3 : 1);
+}
+
+// ---------- Buscador de lineas ----------
+$('buscar').oninput = () => {
+  const q = sinTildes($('buscar').value.trim());
+  let visibles = 0;
+  Object.values(grupos).forEach(g => { const v = !q || g.texto.includes(q); g.li.hidden = !v; if (v) visibles++; });
+  $('sinRes').hidden = visibles > 0;
+};
+
+// ---------- Recorrido de la linea en el mapa ----------
+const capaLinea = L.layerGroup().addTo(mapa);
+function rumbo(a, b) {                                  // grados desde el norte
+  const rad = Math.PI / 180, dLon = (b[1] - a[1]) * rad;
+  return Math.atan2(Math.sin(dLon) * Math.cos(b[0] * rad),
+    Math.cos(a[0] * rad) * Math.sin(b[0] * rad) - Math.sin(a[0] * rad) * Math.cos(b[0] * rad) * Math.cos(dLon)) / rad;
+}
+function mostrarLinea(id, sentido) {
+  capaLinea.clearLayers();
+  const l = id && LINEAS[id];
+  if (!l) return null;
+  const color = colorLinea(id), tr = trazadoSentido(l, sentido);
+  L.polyline(tr, { color: '#fff', weight: 10, opacity: 0.95, interactive: false }).addTo(capaLinea);      // borde blanco
+  const poly = L.polyline(tr, { color, weight: 6, opacity: 1, interactive: false }).addTo(capaLinea);
+  let acum = 0, proxima = 250;                          // flecha de sentido cada ~450 m
+  for (let i = 1; i < tr.length; i++) {
+    acum += haversine(tr[i - 1][0], tr[i - 1][1], tr[i][0], tr[i][1]);
+    if (acum >= proxima) {
+      proxima = acum + 450;
+      L.marker(tr[i], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'flecha', iconSize: [12, 12], iconAnchor: [6, 6],
+        html: `<div style="--c:${color};transform:rotate(${rumbo(tr[i - 1], tr[i]).toFixed(0)}deg)">▲</div>` }) }).addTo(capaLinea);
+    }
+  }
+  paradasSentido(l, sentido).forEach((p, i) => L.marker([p.lat, p.lon], { keyboard: false, icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+      html: `<div class="parada" style="--c:${color}">${i + 1}</div>` }) })
+    .bindTooltip(`${i + 1}. ${esc(p.nombre)}`, { direction: 'top', className: 'eta', offset: [0, -8] }).addTo(capaLinea));
+  return poly.getBounds();
+}
+
+// ---------- Micros ----------
+function crearItem(id, m) {
+  const li = document.createElement('li');
+  li.className = 'mi';
+  li.innerHTML = `<span class="ic"></span><div class="info"><div class="n"></div><div class="d"></div></div><div class="v"><span></span><small>km/h</small></div>`;
+  li.querySelector('.ic').innerHTML = busSvg(20, m.color);
+  li.querySelector('.n').textContent = titulo(m.info);
+  m.el = { d: li.querySelector('.d'), v: li.querySelector('.v span') };
+  li.onclick = () => seleccionar(id, true);
+  return li;
+}
+
+let cercaId = null;
+$('cerca').onclick = () => { if (cercaId && micros[cercaId]) seleccionar(cercaId, true); };
+let refPend = false, ultRef = 0;                       // como mucho 1 refresco por segundo
+function pedirRefresco() {
+  if (refPend) return;
+  refPend = true;
+  setTimeout(() => { refPend = false; ultRef = performance.now(); refrescar(); }, Math.max(0, 1000 - (performance.now() - ultRef)));
+}
+function refrescar() {
+  if (document.hidden) return;
+  const ids = Object.keys(micros);
+  poner($('cuenta'), String(ids.length));
+  poner($('nLineas'), String(Object.keys(LINEAS).length));
+  const dist = {};
+  ids.forEach(id => dist[id] = distA(micros[id]));
+  const masCerca = ids.filter(id => isFinite(dist[id])).sort((a, b) => dist[a] - dist[b])[0];
+  $('cerca').hidden = !masCerca;
+  if (masCerca) {
+    const m = micros[masCerca];
+    cercaId = masCerca;
+    $('cerca').style.setProperty('--c', m.color);
+    if ($('cIc')._c !== m.color) { $('cIc')._c = m.color; $('cIc').innerHTML = busSvg(20, m.color); }
+    poner($('cN'), `${titulo(m.info)} · ${nombreLinea(m.info.ruta)}`);
+    poner($('cD'), `${fmtDist(dist[masCerca])} · ~${minutos(dist[masCerca], velEta(m))} min · ${fmtVel(m.vel)} km/h`);
+  }
+  const porGrupo = {};
+  ids.forEach(id => (porGrupo[micros[id].info.ruta] ||= []).push(id));
+  Object.values(grupos).forEach(g => {
+    const lista = (porGrupo[g.id] || []).sort((a, b) => dist[a] - dist[b]);
+    poner(g.est, lista.length ? `${lista.length} en ruta` : 'Sin servicio');
+    g.li.classList.toggle('vacia', lista.length === 0);
+    g.sin.hidden = lista.length > 0;
+    lista.forEach((id, i) => {
+      const m = micros[id], d = dist[id];
+      poner(m.el.v, fmtVel(m.vel));
+      const fuera = L.latLngBounds(LIMITES_JULIACA).contains([m.actual.lat, m.actual.lon]) ? '' : ' · fuera de la zona del mapa';
+      poner(m.el.d, `${m.info.simulado ? 'Simulado · ' : (m.info.placa ? m.info.placa + ' · ' : '')}${etiquetaSentido(m.info.sentido)}` +
+        (isFinite(d) ? ` · ${fmtDist(d)} de ti · ~${minutos(d, velEta(m))} min` : '') + fuera);
+      m.li.classList.toggle('sel', id === seleccionada);
+      if (g.ul.children[i] !== m.li) g.ul.insertBefore(m.li, g.ul.children[i] || null);   // reordena por cercania sin recrear nodos
+    });
+  });
+  if (seleccionada && micros[seleccionada]) micros[seleccionada].marker.setTooltipContent(textoEta(seleccionada));
+}
+
+function seleccionar(id, volar) {
+  if (seleccionada && micros[seleccionada]) micros[seleccionada].marker.setIcon(iconoMicro(micros[seleccionada], false));
+  seleccionada = id;
+  if (id) {
+    const m = micros[id];
+    if (abierta !== m.info.ruta || sentidoVista !== m.info.sentido) abrirGrupo(m.info.ruta, m.info.sentido);
+    if (volar) mapa.flyTo([m.actual.lat, m.actual.lon], Math.max(mapa.getZoom(), 16), { duration: 0.8 });
+    m.marker.setIcon(iconoMicro(m, true));
+    m.marker.setTooltipContent(textoEta(id)).openTooltip();
+    m.li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  refrescar();
+}
+mapa.on('click', e => {
+  if (fijando) {                                        // ubicacion manual
+    if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    manual = true; fijando = false; mapa.getContainer().style.cursor = '';
+    ponerMarcador(e.latlng.lat, e.latlng.lng, 0);
+    pintarUbi('Ubicación manual · arrastra el punto azul para moverla', 'ok');
+    return;
+  }
+  if (seleccionada) { micros[seleccionada].marker.closeTooltip(); seleccionar(null); }
+});
+
+// Ruta creada por un chofer despues de abrir esta pagina: se pide el catalogo y se arma su grupo.
+const pendientes = new Set();
+function pedirLineaDesconocida(id) {
+  if (LINEAS[id] || pendientes.has(id)) return;
+  pendientes.add(id);
+  recargarLineas().then(() => reconstruirGrupo(id)).catch(() => {}).finally(() => setTimeout(() => pendientes.delete(id), 10000));
+}
+function reconstruirGrupo(id) {
+  const g = grupos[id];
+  if (!g || !LINEAS[id]) return;
+  const hijos = [...g.ul.children], estabaAbierta = abierta === id;
+  g.li.remove(); delete grupos[id];
+  const nuevo = crearGrupo(id);
+  hijos.forEach(li => nuevo.ul.appendChild(li));
+  for (const k in micros) {
+    const m = micros[k];
+    if (m.info.ruta !== id) continue;
+    m.color = colorLinea(id);
+    m.marker.setIcon(iconoMicro(m, k === seleccionada));
+    m.li.style.setProperty('--c', m.color);
+    m.li.querySelector('.ic').innerHTML = busSvg(20, m.color);
+  }
+  if (estabaAbierta) { abierta = null; abrirGrupo(id, sentidoVista); }
+  poner($('nLineas'), String(Object.keys(LINEAS).length));
+  refrescar();
+}
+
+function crearMicro(id, lat, lon, msg) {
+  const def = EMPRESAS.flatMap(e => e.micros).find(x => x.id === msg.micro) || {};
+  const info = { ruta: String(msg.ruta), empresa: msg.empresa, micro: msg.micro, nombreMicro: def.nombre || (msg.simulado ? 'Micro ' + String(msg.micro).replace(/^SIM-L/, '') : msg.micro),
+                 placa: def.placa || '', simulado: !!msg.simulado, sentido: msg.sentido === 'vuelta' ? 'vuelta' : 'ida' };
+  const m = { from: { lat, lon }, to: { lat, lon }, actual: { lat, lon }, t0: 0, info, color: colorLinea(info.ruta),
+              vel: typeof msg.velocidad === 'number' ? msg.velocidad : null };
+  m.marker = L.marker([lat, lon], { icon: iconoMicro(m, false), title: titulo(info) })
+    .bindTooltip('', { className: 'eta', direction: 'top', offset: [0, -20] }).addTo(mapa);
+  m.marker.on('click', e => { L.DomEvent.stopPropagation(e); seleccionar(id, false); });
+  m.li = crearItem(id, m);
+  micros[id] = m;
+  grupoDe(info.ruta).ul.appendChild(m.li);
+  pedirLineaDesconocida(info.ruta);
+  aplicarFoco();
+}
+
+function quitarMicro(id) {
+  const m = micros[id];
+  if (!m) return;
+  if (seleccionada === id) seleccionada = null;
+  mapa.removeLayer(m.marker); m.li.remove();
+  delete micros[id];
+}
+
+// El servidor manda UN mensaje por segundo con todas las posiciones que cambiaron (lote). Si es "completo", los micros que no
+// aparezcan ya no existen (corrige cualquier lote perdido por una mala conexion).
+function recibirLote(d) {
+  const vistos = new Set();
+  for (const m of d.micros || []) { vistos.add(m.id || m.ruta); recibir(m); }
+  for (const id of d.inactivos || []) quitarMicro(id);
+  if (d.completo) for (const id of Object.keys(micros)) if (!vistos.has(id)) quitarMicro(id);
+  pedirRefresco();
+}
+
+function recibir(msg) {
+  const { estado, lat, lon } = msg;
+  const id = msg.id || msg.ruta;                       // id unico del micro
+  if (estado === 'inactivo') { quitarMicro(id); pedirRefresco(); return; }   // sin micros fantasma
+  if (typeof lat !== 'number' || typeof lon !== 'number') return;
+  if (!micros[id]) { crearMicro(id, lat, lon, msg); pedirRefresco(); return; }
+  const m = micros[id], ruta = String(msg.ruta), sentido = msg.sentido === 'vuelta' ? 'vuelta' : 'ida';
+  m.from = { ...m.actual };
+  m.to = { lat, lon };
+  m.t0 = performance.now();
+  iniciarAnim();
+  const velCambio = Math.round(m.vel ?? -1) !== Math.round(msg.velocidad ?? -1);
+  m.vel = typeof msg.velocidad === 'number' ? msg.velocidad : null;
+  const cambioRuta = ruta !== m.info.ruta, cambioSentido = sentido !== m.info.sentido;
+  if (cambioRuta) {                                    // el chofer cambio de linea sin detenerse
+    m.info.ruta = ruta; m.color = colorLinea(ruta);
+    m.li.querySelector('.ic').innerHTML = busSvg(20, m.color);
+    grupoDe(ruta).ul.appendChild(m.li);
+    pedirLineaDesconocida(ruta);
+  }
+  m.info.sentido = sentido;
+  if (cambioRuta || cambioSentido || velCambio) m.marker.setIcon(iconoMicro(m, id === seleccionada));
+  if (id === seleccionada && (cambioRuta || cambioSentido)) abrirGrupo(ruta, sentido);
+  if (cambioRuta) aplicarFoco();
+  pedirRefresco();                                     // distancia/ETA con la coordenada nueva
+}
+
+// ---------- Animacion suave: el bucle solo corre mientras algun micro se esta moviendo (~30 fps) ----------
+let animando = false, ultFrame = 0;
+function iniciarAnim() { if (!animando) { animando = true; requestAnimationFrame(frame); } }
+function frame(ahora) {
+  if (ahora - ultFrame < 33) return requestAnimationFrame(frame);
+  ultFrame = ahora;
+  let alguno = false;
+  for (const id in micros) {
+    const m = micros[id];
+    if (!m.t0) continue;
+    alguno = true;
+    const k = Math.min(1, (ahora - m.t0) / DURACION_ANIM_MS);
+    m.actual = { lat: m.from.lat + (m.to.lat - m.from.lat) * k, lon: m.from.lon + (m.to.lon - m.from.lon) * k };
+    m.marker.setLatLng([m.actual.lat, m.actual.lon]);
+    if (k === 1) m.t0 = 0;
+  }
+  if (alguno) requestAnimationFrame(frame); else animando = false;
+}
+
+// ---------- WebSocket ----------
+const estado = $('estado');
+function pintarEstado(ok, txt) { estado.classList.toggle('ok', ok); estado.querySelector('span').textContent = txt; }
+// Suscripcion: el servidor solo manda los micros de la linea abierta/seleccionada y los que caen en la zona visible (si hay
+// zoom suficiente). Asi escala a miles de micros: cada pasajero recibe unas decenas. Se reenvia solo si cambia.
+let wsActual = null, ultimaSub = '', avisoZoom = false;
+const ZOOM_MIN_ZONA = 14;
+function suscripcion() {
+  const lineas = new Set();
+  if (abierta) lineas.add(String(abierta));
+  if (seleccionada && micros[seleccionada]) lineas.add(String(micros[seleccionada].info.ruta));
+  const msg = { tipo: 'suscribir', lineas: [...lineas] };
+  if (mapa.getZoom() >= ZOOM_MIN_ZONA) { const b = mapa.getBounds().pad(0.15); msg.bbox = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => Math.round(v * 1e5) / 1e5); }
+  else if (!lineas.size && !avisoZoom) { avisoZoom = true; toast('Acerca el mapa o elige una línea para ver los micros.', 6000); }
+  return JSON.stringify(msg);
+}
+function enviarSuscripcion(forzar) {
+  if (!wsActual || wsActual.readyState !== WebSocket.OPEN) return;
+  const m = suscripcion();
+  if (forzar || m !== ultimaSub) { ultimaSub = m; wsActual.send(m); }
+}
+setInterval(() => { if (!document.hidden) enviarSuscripcion(false); }, 1500);
+function conectar() {
+  const ws = new WebSocket((window.TT_WS_BASE || ((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host)) + '/ws/gps');
+  wsActual = ws;
+  ws.onopen = () => { pintarEstado(true, 'En vivo'); enviarSuscripcion(true); };
+  ws.onmessage = e => { try { const d = JSON.parse(e.data); d.tipo === 'lote' ? recibirLote(d) : recibir(d); } catch (err) { console.error('Mensaje GPS no procesado', e.data, err); } };
+  ws.onclose = () => { pintarEstado(false, 'Reconectando…'); setTimeout(conectar, 2000); };
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { refrescar(); sondear(); } });
+
+// Avisos de congestion detectados por el modelo + velocidades aprendidas (cada 15 s, solo con la pestana visible)
+function pintarAvisos(evs) {
+  const box = $('avisos');
+  box.hidden = !evs.length;
+  box.replaceChildren(...evs.map(e => {
+    const b = document.createElement('button');
+    b.className = 'aviso';
+    b.textContent = `⚠ Línea ${e.linea} (${etiquetaSentido(e.sentido)}): ${e.descripcion}`;
+    b.onclick = () => { if (grupos[e.linea]) abrirGrupo(e.linea, e.sentido); };
+    return b;
+  }));
+}
+async function sondear() {
+  if (document.hidden) return;
+  try { pintarAvisos(await (await fetch('/api/eventos')).json()); } catch (_) {}
+  try {
+    const r = await (await fetch('/api/ml/resumen')).json();
+    aprendida = {};
+    Object.entries(r.lineas || {}).forEach(([id, v]) => { if (v.aprendida) aprendida[id] = v.velEtaKmh; });
+    pedirRefresco();
+  } catch (_) {}
+}
+setInterval(sondear, 15000);
+fetch('/api/config').then(r => r.json()).then(c => { $('devTag').hidden = !c.simulacion; }).catch(() => {});
+
+// El menu se arma con las lineas del API; luego se abre el canal en vivo.
+lineasListas.then(() => {
+  Object.keys(LINEAS).forEach(crearGrupo);
+  const sr = document.createElement('li'); sr.id = 'sinRes'; sr.className = 'vacio-b'; sr.hidden = true; sr.textContent = 'Ninguna línea coincide con tu búsqueda.';
+  $('lineas').appendChild(sr);
+  poner($('nLineas'), String(Object.keys(LINEAS).length));
+  conectar();
+  sondear();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,4912 @@
+{
+  "puntos": [
+    {
+      "id": "relation/18925713",
+      "nombre": "Universidad Nacional de Juliaca",
+      "x": -70.150943,
+      "y": -15.488928,
+      "tipo": "EDUCACION",
+      "subtipo": "university"
+    },
+    {
+      "id": "relation/18925720",
+      "nombre": "Universidad Nacional de Juliaca - Campus Ayabacas",
+      "x": -70.094131,
+      "y": -15.409753,
+      "tipo": "EDUCACION",
+      "subtipo": "university"
+    },
+    {
+      "id": "way/112883891",
+      "nombre": "Areopueto Internacional Inca Manco Cápac",
+      "x": -70.157061,
+      "y": -15.467513,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/118832085",
+      "nombre": "Parque El Pulmocito",
+      "x": -70.148203,
+      "y": -15.490231,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/233687158",
+      "nombre": "Plaza Bolognesi",
+      "x": -70.131458,
+      "y": -15.496309,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/233687160",
+      "nombre": "Parque Grau",
+      "x": -70.133875,
+      "y": -15.499123,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/233697895",
+      "nombre": "Colegio Parroquial Franciscano San Román",
+      "x": -70.136227,
+      "y": -15.493104,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/233697900",
+      "nombre": "Cancha Loco Falla",
+      "x": -70.136284,
+      "y": -15.501595,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/233737218",
+      "nombre": "Nestor Caceres Velasquez",
+      "x": -70.129165,
+      "y": -15.505677,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/234133057",
+      "nombre": "Terminal Terrestre Micaela Bastidas",
+      "x": -70.119478,
+      "y": -15.489664,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "way/234133059",
+      "nombre": "Mercado Túpac Amaru",
+      "x": -70.126237,
+      "y": -15.489527,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/234133063",
+      "nombre": "Mercado San José",
+      "x": -70.128734,
+      "y": -15.483125,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/234133064",
+      "nombre": "UANCV - Oficinas Administrativas",
+      "x": -70.136278,
+      "y": -15.494055,
+      "tipo": "EDUCACION",
+      "subtipo": "university"
+    },
+    {
+      "id": "way/234133066",
+      "nombre": "Complejo Deportivo Santa Rosa",
+      "x": -70.119,
+      "y": -15.482626,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/234133069",
+      "nombre": "Coliseo Cerrado - Juliaca",
+      "x": -70.136904,
+      "y": -15.494606,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/247725007",
+      "nombre": "Universidad Andina Néstor Cáceres Velázques",
+      "x": -70.119648,
+      "y": -15.533726,
+      "tipo": "EDUCACION",
+      "subtipo": "college"
+    },
+    {
+      "id": "way/254356412",
+      "nombre": "Institución educativa inicial 303 Niño De La Espina",
+      "x": -70.135796,
+      "y": -15.501029,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/254356413",
+      "nombre": "Piscina Municipal",
+      "x": -70.136335,
+      "y": -15.500457,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/254358819",
+      "nombre": "Centro Comercial #2",
+      "x": -70.13288,
+      "y": -15.492805,
+      "tipo": "COMERCIO",
+      "subtipo": "mall"
+    },
+    {
+      "id": "way/254360911",
+      "nombre": "Institución Educativa Jose Maria Arguedas",
+      "x": -70.13552,
+      "y": -15.504598,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/254360912",
+      "nombre": "Colegio Las Mercedes",
+      "x": -70.138906,
+      "y": -15.489728,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/254360913",
+      "nombre": "Mercado Cerro Colorado",
+      "x": -70.127217,
+      "y": -15.501985,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/254360914",
+      "nombre": "Mercado Central Santa Barbara",
+      "x": -70.136988,
+      "y": -15.491387,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/256374603",
+      "nombre": "Convento Franciscano",
+      "x": -70.136362,
+      "y": -15.49227,
+      "tipo": "TURISMO",
+      "subtipo": "attraction"
+    },
+    {
+      "id": "way/256374766",
+      "nombre": "Municipalidad Provincial de San Román - Juliaca",
+      "x": -70.135555,
+      "y": -15.493982,
+      "tipo": "INSTITUCION",
+      "subtipo": "townhall"
+    },
+    {
+      "id": "way/256374891",
+      "nombre": "Essalud",
+      "x": -70.136026,
+      "y": -15.493842,
+      "tipo": "SALUD",
+      "subtipo": "hospital"
+    },
+    {
+      "id": "way/256374892",
+      "nombre": "Museo Municipal",
+      "x": -70.135988,
+      "y": -15.493657,
+      "tipo": "TURISMO",
+      "subtipo": "museum"
+    },
+    {
+      "id": "way/277181641",
+      "nombre": "Institución Educativa Señor De Los Milagros",
+      "x": -70.136554,
+      "y": -15.502058,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/306632950",
+      "nombre": "Institución Educativa San Martin",
+      "x": -70.108509,
+      "y": -15.47797,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/331168077",
+      "nombre": "Hospital Nivel III - EsSalud",
+      "x": -70.163869,
+      "y": -15.493556,
+      "tipo": "SALUD",
+      "subtipo": "hospital"
+    },
+    {
+      "id": "way/345048806",
+      "nombre": "Parque America",
+      "x": -70.153143,
+      "y": -15.486104,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/345048807",
+      "nombre": "Parque Cholo",
+      "x": -70.143519,
+      "y": -15.49157,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/372617471",
+      "nombre": "Estadio Monumental Universidad Andina de Juliaca",
+      "x": -70.121307,
+      "y": -15.534791,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/432712823",
+      "nombre": "Terminal Zonal San Francisco",
+      "x": -70.123179,
+      "y": -15.479491,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "way/440700593",
+      "nombre": "Mercado Dominical - Las Mercedes",
+      "x": -70.136844,
+      "y": -15.48433,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/441089378",
+      "nombre": "Terminal Terrestre Virgen de Fatima",
+      "x": -70.133366,
+      "y": -15.492117,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "way/441089671",
+      "nombre": "Institución Educativa 71015 San Juan Bosco",
+      "x": -70.13111,
+      "y": -15.491357,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/458766278",
+      "nombre": "Oficinas Administrativas",
+      "x": -70.179972,
+      "y": -15.514171,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/559564072",
+      "nombre": "Parque Homenaje a la Madre Andina",
+      "x": -70.132241,
+      "y": -15.495668,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/559863217",
+      "nombre": "Parque Pedro Vilcapaza",
+      "x": -70.124226,
+      "y": -15.484456,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/559863218",
+      "nombre": "Parque el Triangulo",
+      "x": -70.131703,
+      "y": -15.49115,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/559863332",
+      "nombre": "Parque 1ro de Mayo",
+      "x": -70.132302,
+      "y": -15.492086,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/559865761",
+      "nombre": "Parque el Musico",
+      "x": -70.13974,
+      "y": -15.492703,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/571803735",
+      "nombre": "Parque el Periodista",
+      "x": -70.125336,
+      "y": -15.515871,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/584326041",
+      "nombre": "Parque Los Queñuales",
+      "x": -70.137228,
+      "y": -15.504912,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/592462335",
+      "nombre": "Parque Jurásico",
+      "x": -70.145997,
+      "y": -15.490639,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/592463492",
+      "nombre": "Plaza San Isidro",
+      "x": -70.121053,
+      "y": -15.495335,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/605433279",
+      "nombre": "Mercado 24 de Octubre",
+      "x": -70.131678,
+      "y": -15.482058,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/605720753",
+      "nombre": "Parque Ajedrez",
+      "x": -70.153325,
+      "y": -15.499574,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/609070247",
+      "nombre": "Parque Centenario",
+      "x": -70.1422,
+      "y": -15.489092,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/609957565",
+      "nombre": "Campo ferial",
+      "x": -70.145297,
+      "y": -15.489881,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/609957576",
+      "nombre": "Terminal Zonal Salida al Cuzco",
+      "x": -70.140122,
+      "y": -15.483793,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "way/609959571",
+      "nombre": "Plaza Perú",
+      "x": -70.135735,
+      "y": -15.483805,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/609967056",
+      "nombre": "Mercado San Luis",
+      "x": -70.151505,
+      "y": -15.487711,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/609972161",
+      "nombre": "Petro Perú",
+      "x": -70.118289,
+      "y": -15.522501,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/612322668",
+      "nombre": "Clinica Jampij Wasi \"Allin Kawsay\"",
+      "x": -70.119198,
+      "y": -15.49397,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "way/618284464",
+      "nombre": "I.E.S. Politécnico Regional Los Andes",
+      "x": -70.145003,
+      "y": -15.487778,
+      "tipo": "EDUCACION",
+      "subtipo": "college"
+    },
+    {
+      "id": "way/621869765",
+      "nombre": "Lolo Fernandez",
+      "x": -70.133354,
+      "y": -15.488202,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/621869819",
+      "nombre": "Palacio de Justicia - Juliaca",
+      "x": -70.127794,
+      "y": -15.495366,
+      "tipo": "INSTITUCION",
+      "subtipo": "courthouse"
+    },
+    {
+      "id": "way/621869897",
+      "nombre": "Plaza Tambopata",
+      "x": -70.112054,
+      "y": -15.477774,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/621871670",
+      "nombre": "Mercado Ccancollani",
+      "x": -70.149649,
+      "y": -15.483719,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/624291796",
+      "nombre": "Mercado Manco Capac",
+      "x": -70.132254,
+      "y": -15.486441,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/689741355",
+      "nombre": "Parque 9 de Octubre",
+      "x": -70.122884,
+      "y": -15.496859,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/760033417",
+      "nombre": "Institución Educativa 71014 Manuel Nuñez Butron",
+      "x": -70.132056,
+      "y": -15.499594,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/760033442",
+      "nombre": "Institución Educativa 91 José Ignacio Miranda",
+      "x": -70.125927,
+      "y": -15.512966,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/773675227",
+      "nombre": "Mercado San Camilo",
+      "x": -70.151804,
+      "y": -15.474182,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/777353488",
+      "nombre": "Hospital Regional de Juliaca Carlos Monge Medrano",
+      "x": -70.120074,
+      "y": -15.481779,
+      "tipo": "SALUD",
+      "subtipo": "hospital"
+    },
+    {
+      "id": "way/824704245",
+      "nombre": "Parque San Camilo",
+      "x": -70.15227,
+      "y": -15.473936,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/844894788",
+      "nombre": "Institución Educativa 70663 Carlos Dante Nava Silva",
+      "x": -70.153816,
+      "y": -15.475648,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/844894791",
+      "nombre": "Institución Educativa Cesar Vallejo",
+      "x": -70.151213,
+      "y": -15.475857,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/844894792",
+      "nombre": "Institución Educativa No. 70610",
+      "x": -70.151809,
+      "y": -15.480938,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/844894794",
+      "nombre": "Institución educativa inicial No. 317",
+      "x": -70.15287,
+      "y": -15.482573,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1011501725",
+      "nombre": "Institución Educativa No. 70538",
+      "x": -70.100151,
+      "y": -15.567407,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1011501726",
+      "nombre": "Institución educativa inicial No. 310",
+      "x": -70.100586,
+      "y": -15.56829,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035878875",
+      "nombre": "Hospital Materno Infantil",
+      "x": -70.131587,
+      "y": -15.53146,
+      "tipo": "SALUD",
+      "subtipo": "hospital"
+    },
+    {
+      "id": "way/1035878936",
+      "nombre": "Mercado de Ganado y Animales Menores",
+      "x": -70.118352,
+      "y": -15.546566,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1035878937",
+      "nombre": "Mercado Los Triunfadores",
+      "x": -70.115864,
+      "y": -15.545556,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1035878939",
+      "nombre": "Institución Educativa Inca Garcilazo De La Vega",
+      "x": -70.117293,
+      "y": -15.539693,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035878940",
+      "nombre": "Institución Educativa 70604 Nestor Caceres Velasquez",
+      "x": -70.118824,
+      "y": -15.538714,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035878941",
+      "nombre": "Institución educativa inicial No. 367",
+      "x": -70.118268,
+      "y": -15.53745,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035878942",
+      "nombre": "Institución Educativa Mi Virgen De Guadalupe",
+      "x": -70.119067,
+      "y": -15.536981,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035878947",
+      "nombre": "Institución educativa inicial No. 1153",
+      "x": -70.111885,
+      "y": -15.550267,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035878949",
+      "nombre": "Institución educativa inicial 1334 Jesus Nazareno",
+      "x": -70.111652,
+      "y": -15.554905,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035878950",
+      "nombre": "Institución Educativa No. 70707",
+      "x": -70.115833,
+      "y": -15.555894,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035887364",
+      "nombre": "Institución educativa inicial No. 373",
+      "x": -70.107125,
+      "y": -15.542434,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035890490",
+      "nombre": "Institución Educativa Nuestra Señora Del Carmen",
+      "x": -70.111187,
+      "y": -15.525678,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035890491",
+      "nombre": "Institución Educativa 70698 Virgen De Chapi",
+      "x": -70.109653,
+      "y": -15.523688,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035891457",
+      "nombre": "Institución Educativa Elena De Santa Maria",
+      "x": -70.125506,
+      "y": -15.521601,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035891459",
+      "nombre": "Institución Educativa 70662 Peru Birf",
+      "x": -70.123337,
+      "y": -15.521273,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035891460",
+      "nombre": "Institución educativa inicial No. 371",
+      "x": -70.123269,
+      "y": -15.521886,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035892231",
+      "nombre": "Mercado de abastos 24 de Junio",
+      "x": -70.127988,
+      "y": -15.517292,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1035892232",
+      "nombre": "ESFAP Juliaca",
+      "x": -70.127331,
+      "y": -15.527032,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035892233",
+      "nombre": "Institución Educativa Santa Rosa De Lima",
+      "x": -70.122116,
+      "y": -15.529334,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035892922",
+      "nombre": "Colegio Privado de Varones Andean Light School",
+      "x": -70.126185,
+      "y": -15.51974,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035894049",
+      "nombre": "Institución Educativa 70616 Jose Galvez",
+      "x": -70.129167,
+      "y": -15.514562,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1035894050",
+      "nombre": "Institución educativa inicial No. 319",
+      "x": -70.125723,
+      "y": -15.515666,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1035894394",
+      "nombre": "Parque Amauta",
+      "x": -70.129226,
+      "y": -15.513383,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1035894395",
+      "nombre": "Parque Magisterial",
+      "x": -70.128211,
+      "y": -15.51298,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1035894396",
+      "nombre": "Institución Educativa No. 70700",
+      "x": -70.129331,
+      "y": -15.509979,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1037766435",
+      "nombre": "Municipalidad de San Miguel",
+      "x": -70.124552,
+      "y": -15.478441,
+      "tipo": "INSTITUCION",
+      "subtipo": "townhall"
+    },
+    {
+      "id": "way/1037766436",
+      "nombre": "Plaza de Armas de San Miguel",
+      "x": -70.124922,
+      "y": -15.478071,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1085505011",
+      "nombre": "Institución Educativa No. 70558",
+      "x": -70.122544,
+      "y": -15.493607,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1112782457",
+      "nombre": "Mercado Pedro Vilcapaza",
+      "x": -70.125228,
+      "y": -15.484878,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1112787758",
+      "nombre": "Parque La Bandera",
+      "x": -70.126233,
+      "y": -15.479911,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1112804706",
+      "nombre": "Institución educativa inicial No. 318",
+      "x": -70.126734,
+      "y": -15.476568,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1112804707",
+      "nombre": "Institución Educativa 70605 Domingo Savio",
+      "x": -70.127027,
+      "y": -15.477027,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1112804708",
+      "nombre": "Institución Educativa Pedro Vilcapaza",
+      "x": -70.127433,
+      "y": -15.477703,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1112804709",
+      "nombre": "Juliaca",
+      "x": -70.127697,
+      "y": -15.477233,
+      "tipo": "EDUCACION",
+      "subtipo": "college"
+    },
+    {
+      "id": "way/1112804710",
+      "nombre": "Revolucion",
+      "x": -70.126734,
+      "y": -15.479653,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "way/1112804717",
+      "nombre": "Pedro Vilcapaza",
+      "x": -70.124764,
+      "y": -15.485163,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1126120101",
+      "nombre": "Parque El Triciclista",
+      "x": -70.146021,
+      "y": -15.497613,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1126503985",
+      "nombre": "Institución Educativa Perú Birf",
+      "x": -70.135097,
+      "y": -15.479034,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126752846",
+      "nombre": "Institución Educativa 70550 Los Libertadores",
+      "x": -70.121377,
+      "y": -15.486781,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126752847",
+      "nombre": "Institución Educativa Alfred Nobel",
+      "x": -70.124825,
+      "y": -15.486898,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126752848",
+      "nombre": "Institución Educativa Jose Antonio Encinas",
+      "x": -70.12415,
+      "y": -15.487766,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126759072",
+      "nombre": "Institución Educativa 70545 Tupac Amaru",
+      "x": -70.127698,
+      "y": -15.489883,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126759073",
+      "nombre": "Institución educativa inicial Nuestra Señora De Guadalupe",
+      "x": -70.120977,
+      "y": -15.485958,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1126759074",
+      "nombre": "Institución Educativa Inicial No. 309",
+      "x": -70.121299,
+      "y": -15.487554,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1126759076",
+      "nombre": "Institución Educativa San Francisco De Sales",
+      "x": -70.12036,
+      "y": -15.488663,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1126759081",
+      "nombre": "Institución Educativa Nuevo Horizonte",
+      "x": -70.119863,
+      "y": -15.488155,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128105709",
+      "nombre": "Institución Educativa Americana",
+      "x": -70.134462,
+      "y": -15.499287,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128105711",
+      "nombre": "Institución Educativa María Jesús",
+      "x": -70.132664,
+      "y": -15.502263,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128105712",
+      "nombre": "Institución Educativa La Salle",
+      "x": -70.132925,
+      "y": -15.501597,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128106868",
+      "nombre": "Unitek-juliaca",
+      "x": -70.136181,
+      "y": -15.493688,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128114756",
+      "nombre": "Ministerio Público",
+      "x": -70.129268,
+      "y": -15.494594,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128114757",
+      "nombre": "Institución Educativa San Agustin De Hipona",
+      "x": -70.127521,
+      "y": -15.493628,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128115584",
+      "nombre": "PNP USE Juliaca",
+      "x": -70.127987,
+      "y": -15.492619,
+      "tipo": "INSTITUCION",
+      "subtipo": "police"
+    },
+    {
+      "id": "way/1128116379",
+      "nombre": "Institución Educativa Luz Andina",
+      "x": -70.128557,
+      "y": -15.492559,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128119448",
+      "nombre": "Institución Educativa Peruano Britanico Francis Aston",
+      "x": -70.129252,
+      "y": -15.49312,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128119449",
+      "nombre": "Institución Educativa Inicial Santa Clara",
+      "x": -70.128955,
+      "y": -15.493106,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128119450",
+      "nombre": "Institución Educativa Marcelino Champagnat",
+      "x": -70.130721,
+      "y": -15.492316,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128119451",
+      "nombre": "Institución Educativa 70541 Virgen De Fatima",
+      "x": -70.131929,
+      "y": -15.492998,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128121838",
+      "nombre": "Institución Educativa 70576 Mariscal Jose De Sucre",
+      "x": -70.130629,
+      "y": -15.488237,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128121839",
+      "nombre": "Movistar",
+      "x": -70.129884,
+      "y": -15.493355,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128121840",
+      "nombre": "Institución Educativa Buen Pastor",
+      "x": -70.12981,
+      "y": -15.493155,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128121983",
+      "nombre": "Institución Educativa Augusto Salazar Bondy",
+      "x": -70.133148,
+      "y": -15.495026,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128122582",
+      "nombre": "Institución Educativa Santa Catalina",
+      "x": -70.136928,
+      "y": -15.495605,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128122645",
+      "nombre": "Institución educativa inicial No. 323",
+      "x": -70.139357,
+      "y": -15.496843,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128122724",
+      "nombre": "Institución Educativa No. 70548 Bellavista",
+      "x": -70.143475,
+      "y": -15.492403,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128123662",
+      "nombre": "Institución Educativa San Fransisco De Borja",
+      "x": -70.157211,
+      "y": -15.489943,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128123663",
+      "nombre": "Institución Educativa 70549 Virgen Del Carmen",
+      "x": -70.156109,
+      "y": -15.489956,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128123664",
+      "nombre": "Instituto de Eduacación Superior Tecnológico Público Manuel Nuñez Butron",
+      "x": -70.156288,
+      "y": -15.488748,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128123665",
+      "nombre": "Institución educativa inicial No. 316",
+      "x": -70.156841,
+      "y": -15.487391,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128272329",
+      "nombre": "Institución Educativa James Baldwin",
+      "x": -70.129662,
+      "y": -15.490651,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128272330",
+      "nombre": "Institución Educativa Isaac Newton",
+      "x": -70.130405,
+      "y": -15.490077,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128272331",
+      "nombre": "Institución Educativa Sagrado Corazon De Jesus",
+      "x": -70.132502,
+      "y": -15.490538,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128306506",
+      "nombre": "Institución Educativa No. 70709",
+      "x": -70.134353,
+      "y": -15.464801,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128306507",
+      "nombre": "Institución educativa inicial No. 967",
+      "x": -70.134199,
+      "y": -15.464581,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128306508",
+      "nombre": "Institución Educativa Horacio Zevallos Gamez",
+      "x": -70.134224,
+      "y": -15.465598,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128306511",
+      "nombre": "Institución Educativa Nuevo Peru",
+      "x": -70.131376,
+      "y": -15.465216,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128306998",
+      "nombre": "Institución Educativa International Peruvian School",
+      "x": -70.140947,
+      "y": -15.469973,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128308565",
+      "nombre": "Institución educativa inicial No. 370",
+      "x": -70.148699,
+      "y": -15.495359,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128309349",
+      "nombre": "Institución Educativa Inicial No. 355 La Capilla",
+      "x": -70.161293,
+      "y": -15.48868,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128313848",
+      "nombre": "Institución Educativa No. 70578",
+      "x": -70.174044,
+      "y": -15.496451,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128313849",
+      "nombre": "Institución educativa inicial 1329 Esquen Anexo Chaupiccacca",
+      "x": -70.180176,
+      "y": -15.487088,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128339802",
+      "nombre": "Institución Educativa No. 70546 Señor de Huanca",
+      "x": -70.126872,
+      "y": -15.505005,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128339803",
+      "nombre": "Institución Educativa 32 Mariano H. Cornejo",
+      "x": -70.127146,
+      "y": -15.504477,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128341086",
+      "nombre": "Institución Educativa No. 70650 La Pampilla",
+      "x": -70.121098,
+      "y": -15.503984,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128341087",
+      "nombre": "Institución Educativa Miguel Grau",
+      "x": -70.121452,
+      "y": -15.503617,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128341088",
+      "nombre": "Institución educativa inicial No. 1339",
+      "x": -70.119751,
+      "y": -15.505471,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128341707",
+      "nombre": "Planta Térmica de Taparachi",
+      "x": -70.124473,
+      "y": -15.510186,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128344838",
+      "nombre": "Centro Deportivo Militar",
+      "x": -70.126089,
+      "y": -15.494674,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128344851",
+      "nombre": "Institución educativa inicial No. 332 Zarumilla",
+      "x": -70.124023,
+      "y": -15.496323,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128346054",
+      "nombre": "Institución Educativa Colibri",
+      "x": -70.128046,
+      "y": -15.49521,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128346055",
+      "nombre": "Ministerio Público",
+      "x": -70.127439,
+      "y": -15.4952,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128347587",
+      "nombre": "Real Plaza Juliaca",
+      "x": -70.130167,
+      "y": -15.4955,
+      "tipo": "COMERCIO",
+      "subtipo": "mall"
+    },
+    {
+      "id": "way/1128363717",
+      "nombre": "Explanada de la Beneficiencia",
+      "x": -70.13105,
+      "y": -15.500557,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128365179",
+      "nombre": "Institución Educativa Inicial 308 Niño Jesus De Praga",
+      "x": -70.126723,
+      "y": -15.502254,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128365180",
+      "nombre": "Complejo Recreacional Cerro Colorado",
+      "x": -70.127137,
+      "y": -15.502448,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1128367798",
+      "nombre": "Institución Educativa Fernando Stahl",
+      "x": -70.126157,
+      "y": -15.499111,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128367799",
+      "nombre": "Institución Educativa Maria Gorety",
+      "x": -70.127404,
+      "y": -15.498974,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128367801",
+      "nombre": "Institución Educativa 70560 Señor De Los Milagros",
+      "x": -70.126676,
+      "y": -15.496983,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128367802",
+      "nombre": "Tecnotronic",
+      "x": -70.127128,
+      "y": -15.497152,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128368459",
+      "nombre": "Universidad Alas Peruanas",
+      "x": -70.131147,
+      "y": -15.498886,
+      "tipo": "EDUCACION",
+      "subtipo": "university"
+    },
+    {
+      "id": "way/1128539653",
+      "nombre": "Institución Educativa Nueva Esperanza",
+      "x": -70.128483,
+      "y": -15.500585,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128539654",
+      "nombre": "Institución Educativa Aplicacion UANCV",
+      "x": -70.129438,
+      "y": -15.500339,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128564046",
+      "nombre": "Institución Educativa Inicial No. 314 Las Mercedes",
+      "x": -70.140884,
+      "y": -15.484818,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1128564047",
+      "nombre": "Institución Educativa No. 70564 Las Mercedes",
+      "x": -70.140336,
+      "y": -15.48469,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1128597058",
+      "nombre": "Comisaría PNP Santa Barbara",
+      "x": -70.127906,
+      "y": -15.505553,
+      "tipo": "INSTITUCION",
+      "subtipo": "police"
+    },
+    {
+      "id": "way/1128631769",
+      "nombre": "Mercado Central",
+      "x": -70.10243,
+      "y": -15.570615,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1128631770",
+      "nombre": "Caracoto",
+      "x": -70.10225,
+      "y": -15.569971,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "way/1128631775",
+      "nombre": "Comisaría PNP Caracoto",
+      "x": -70.101767,
+      "y": -15.566409,
+      "tipo": "INSTITUCION",
+      "subtipo": "police"
+    },
+    {
+      "id": "way/1129161901",
+      "nombre": "Institución Educativa Inicial No. 763",
+      "x": -70.105118,
+      "y": -15.535833,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130711771",
+      "nombre": "Institución Educativa Pontificia Catolica Santa Maria",
+      "x": -70.133651,
+      "y": -15.485818,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130711772",
+      "nombre": "Institución Educativa Belen",
+      "x": -70.132737,
+      "y": -15.484596,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130711774",
+      "nombre": "Institución Educativa No. 70547 Manco Capac",
+      "x": -70.1289,
+      "y": -15.484246,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130711778",
+      "nombre": "Institución Educativa Alfredo Bryce Echenique",
+      "x": -70.128249,
+      "y": -15.484263,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130711779",
+      "nombre": "Institución Educativa Ciencia Y Vida",
+      "x": -70.129074,
+      "y": -15.488386,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130711780",
+      "nombre": "Institución Educativa Andres Bello",
+      "x": -70.127365,
+      "y": -15.487881,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130716416",
+      "nombre": "Institución Educativa San Ignacio De Loyola",
+      "x": -70.126137,
+      "y": -15.488592,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130716417",
+      "nombre": "Institución Educativa Tupac Amaru",
+      "x": -70.12601,
+      "y": -15.490429,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130716418",
+      "nombre": "Institución Educativa Antonio Raymondi",
+      "x": -70.125279,
+      "y": -15.492204,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130716419",
+      "nombre": "Institución Educativa William Prescott",
+      "x": -70.127122,
+      "y": -15.492968,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130716421",
+      "nombre": "Jardín Adventista Tupac Amaru",
+      "x": -70.126158,
+      "y": -15.492599,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130720650",
+      "nombre": "Institución educativa inicial No. 986",
+      "x": -70.124347,
+      "y": -15.468082,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130720661",
+      "nombre": "Institución educativa inicial 372 Yachaywasi",
+      "x": -70.127962,
+      "y": -15.473209,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130720662",
+      "nombre": "Institución Educativa No. 70660 Mariano Melgar",
+      "x": -70.128261,
+      "y": -15.472758,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130720664",
+      "nombre": "Institución Educativa No. 70613 San José Juliaca",
+      "x": -70.132689,
+      "y": -15.474621,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130720669",
+      "nombre": "Institución Educativa John Venn Euler",
+      "x": -70.133356,
+      "y": -15.476148,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130720670",
+      "nombre": "Institución Educativa Inicial No. 357 San José",
+      "x": -70.13134,
+      "y": -15.475867,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130730508",
+      "nombre": "Institución educativa inicial No. 758",
+      "x": -70.103666,
+      "y": -15.465462,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130733612",
+      "nombre": "Institución Educativa No. 70582 Escuri",
+      "x": -70.116486,
+      "y": -15.460149,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130733613",
+      "nombre": "Institución educativa inicial No. 606",
+      "x": -70.116952,
+      "y": -15.460035,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130735032",
+      "nombre": "Institución Educativa Albert Einstein",
+      "x": -70.118758,
+      "y": -15.469595,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130735035",
+      "nombre": "Institución Educativa Galileo Galilei",
+      "x": -70.121092,
+      "y": -15.472778,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130737522",
+      "nombre": "Institución Educativa Simon Bolivar",
+      "x": -70.117555,
+      "y": -15.474447,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130737527",
+      "nombre": "Institución Educativa No. 70618 Miraflores",
+      "x": -70.12051,
+      "y": -15.474768,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1130737528",
+      "nombre": "Mercado La Revolución",
+      "x": -70.126109,
+      "y": -15.477282,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1130737529",
+      "nombre": "Institución educativa inicial 307 Conrado Kretz Lenz",
+      "x": -70.126669,
+      "y": -15.481497,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "way/1130737530",
+      "nombre": "Complejo Deportivo San José",
+      "x": -70.127158,
+      "y": -15.482727,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1131710037",
+      "nombre": "Comisaría PNP San Miguel",
+      "x": -70.120033,
+      "y": -15.469999,
+      "tipo": "INSTITUCION",
+      "subtipo": "police"
+    },
+    {
+      "id": "way/1141362409",
+      "nombre": "Colegio de Ingenieros del Perú - Rinconada",
+      "x": -70.137158,
+      "y": -15.50181,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1164961534",
+      "nombre": "SUNARP",
+      "x": -70.132497,
+      "y": -15.500719,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1225086388",
+      "nombre": "Centro de Salud Jorge Chávez",
+      "x": -70.139472,
+      "y": -15.480866,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "way/1225087494",
+      "nombre": "Complejo Recreacional Jorge Chávez",
+      "x": -70.137661,
+      "y": -15.478867,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1225087499",
+      "nombre": "Institución Educativa No. 70620 Jorge Chávez",
+      "x": -70.13849,
+      "y": -15.478432,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1391682175",
+      "nombre": "PARQUE SAN JUAN",
+      "x": -70.136452,
+      "y": -15.540834,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1391696655",
+      "nombre": "PARQUE LA FORTALEZA",
+      "x": -70.137888,
+      "y": -15.542466,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1448291665",
+      "nombre": "Serenazgo San Roman",
+      "x": -70.146393,
+      "y": -15.497852,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1462389540",
+      "nombre": "Colegio Adventista Tupac Amaru",
+      "x": -70.091907,
+      "y": -15.517575,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1462618038",
+      "nombre": "I. E. Colibri",
+      "x": -70.129509,
+      "y": -15.532118,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1462618040",
+      "nombre": "Colegio de Ingenieros del Peru",
+      "x": -70.112596,
+      "y": -15.535893,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1462627693",
+      "nombre": "Universidad Peruana Union",
+      "x": -70.181835,
+      "y": -15.514068,
+      "tipo": "EDUCACION",
+      "subtipo": "university"
+    },
+    {
+      "id": "way/1463178032",
+      "nombre": "Planta de Arenado",
+      "x": -70.103437,
+      "y": -15.554944,
+      "tipo": "POI"
+    },
+    {
+      "id": "way/1463178034",
+      "nombre": "I.E.P. Goldman",
+      "x": -70.109908,
+      "y": -15.54391,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "way/1463602880",
+      "nombre": "Mercado Internacional",
+      "x": -70.105066,
+      "y": -15.442506,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "way/1537062683",
+      "nombre": "Centro Educativo Innova",
+      "x": -70.121427,
+      "y": -15.51328,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/1752317334",
+      "nombre": "Institución educativa inicial No. 999",
+      "x": -70.125201,
+      "y": -15.47201,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/4199050958",
+      "nombre": "Terminal Zonal",
+      "x": -70.119986,
+      "y": -15.499789,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/4230462695",
+      "nombre": "Sur Oriente",
+      "x": -70.122993,
+      "y": -15.490957,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/4230490489",
+      "nombre": "Plaza Vea",
+      "x": -70.130883,
+      "y": -15.49443,
+      "tipo": "MERCADO",
+      "subtipo": "supermarket"
+    },
+    {
+      "id": "node/4384820252",
+      "nombre": "Laguna Temporal",
+      "x": -70.135071,
+      "y": -15.488801,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "node/4388504008",
+      "nombre": "Gobierno Regional de Puno, Dirección Agraria",
+      "x": -70.133963,
+      "y": -15.490691,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/4388541875",
+      "nombre": "Ripley",
+      "x": -70.130568,
+      "y": -15.494574,
+      "tipo": "COMERCIO",
+      "subtipo": "department_store"
+    },
+    {
+      "id": "node/4639529790",
+      "nombre": "I.E.S. Politécnico Regional Los Andes",
+      "x": -70.14436,
+      "y": -15.488015,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/4660888989",
+      "nombre": "IES POLITÉCNICO REGIONAL LOS ANDES JULIACA",
+      "x": -70.143763,
+      "y": -15.488879,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/4700512889",
+      "nombre": "La Cumbia Kenyiro",
+      "x": -70.122556,
+      "y": -15.501537,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/5024756823",
+      "nombre": "A Putina",
+      "x": -70.125545,
+      "y": -15.485884,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/5166661491",
+      "nombre": "Complejo San Román",
+      "x": -70.153361,
+      "y": -15.501534,
+      "tipo": "POI",
+      "subtipo": "parking"
+    },
+    {
+      "id": "node/5166662657",
+      "nombre": "A Huancané",
+      "x": -70.125778,
+      "y": -15.487558,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/5173953390",
+      "nombre": "A Sicuani",
+      "x": -70.13657,
+      "y": -15.48254,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/5321084421",
+      "nombre": "Dorado express",
+      "x": -70.128596,
+      "y": -15.503181,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/5487927422",
+      "nombre": "Clínica Americana de Juliaca",
+      "x": -70.132284,
+      "y": -15.497845,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "node/5578958035",
+      "nombre": "Institución Educativa No. 70597",
+      "x": -70.065536,
+      "y": -15.539686,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5578958036",
+      "nombre": "Institución educativa inicial No. 1362",
+      "x": -70.0656,
+      "y": -15.5395,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582640611",
+      "nombre": "Institución educativa inicial No. 998",
+      "x": -70.103,
+      "y": -15.4085,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582640612",
+      "nombre": "Institución Educativa 70583 Pedro Vilcapaza",
+      "x": -70.103665,
+      "y": -15.408335,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582641092",
+      "nombre": "Institución educativa inicial No. 1327",
+      "x": -70.0733,
+      "y": -15.4251,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582641093",
+      "nombre": "Institución Educativa No. 70693",
+      "x": -70.0738,
+      "y": -15.425,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582642242",
+      "nombre": "Institución educativa inicial No. 610",
+      "x": -70.0587,
+      "y": -15.4685,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582642243",
+      "nombre": "Institución Educativa 70599 Santa Rosa De Lima",
+      "x": -70.0597,
+      "y": -15.4672,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582711647",
+      "nombre": "Institución Educativa No. 70598",
+      "x": -70.0726,
+      "y": -15.4968,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582711648",
+      "nombre": "Institución educativa inicial No. 943",
+      "x": -70.07289,
+      "y": -15.496697,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582714182",
+      "nombre": "Institución Educativa No. 70602",
+      "x": -70.053,
+      "y": -15.5075,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582714183",
+      "nombre": "Institución educativa inicial No. 1140",
+      "x": -70.053333,
+      "y": -15.507521,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582731554",
+      "nombre": "Institución Educativa Mariano Melgar",
+      "x": -70.1931,
+      "y": -15.4419,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582731555",
+      "nombre": "Institución Educativa No. 70551",
+      "x": -70.1937,
+      "y": -15.4433,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582731556",
+      "nombre": "Institución educativa inicial No. 312",
+      "x": -70.193649,
+      "y": -15.443251,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582731752",
+      "nombre": "Institución Educativa 70585 Señor De Huanca",
+      "x": -70.1821,
+      "y": -15.462115,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582731754",
+      "nombre": "Institución educativa inicial No. 1141",
+      "x": -70.1821,
+      "y": -15.4622,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582733312",
+      "nombre": "Institución Educativa No. 70571",
+      "x": -70.1607,
+      "y": -15.4447,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582733313",
+      "nombre": "Institución educativa inicial No. 607",
+      "x": -70.1612,
+      "y": -15.444,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582734212",
+      "nombre": "Institución educativa inicial No. 1147",
+      "x": -70.182,
+      "y": -15.5373,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582735210",
+      "nombre": "Institución educativa inicial 1351 Huray Jaran",
+      "x": -70.1691,
+      "y": -15.471,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582735211",
+      "nombre": "Institución educativa inicial No. 1353",
+      "x": -70.1719,
+      "y": -15.4689,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582736710",
+      "nombre": "Institución Educativa 72770 Mucra",
+      "x": -70.1513,
+      "y": -15.4099,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582740497",
+      "nombre": "Institución Educativa Divino Maestro",
+      "x": -70.1673,
+      "y": -15.4895,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582740500",
+      "nombre": "Institución educativa inicial No. 1146",
+      "x": -70.1595,
+      "y": -15.489,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740502",
+      "nombre": "Institución educativa inicial No. 969",
+      "x": -70.1599,
+      "y": -15.485,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740503",
+      "nombre": "Institución educativa inicial No. 1342",
+      "x": -70.1661,
+      "y": -15.4865,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740504",
+      "nombre": "Institución Educativa Internacional Divino Maestro",
+      "x": -70.167289,
+      "y": -15.489427,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582740505",
+      "nombre": "Institución educativa inicial Estrellitas De Chapi",
+      "x": -70.1588,
+      "y": -15.4893,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740506",
+      "nombre": "Institución educativa inicial Kids Huellitas De Amor",
+      "x": -70.1588,
+      "y": -15.4903,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740507",
+      "nombre": "Institución educativa inicial Mi Reino Feliz",
+      "x": -70.159,
+      "y": -15.4871,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740740",
+      "nombre": "Institución educativa inicial 1328 Jatari Llacta",
+      "x": -70.1377,
+      "y": -15.4325,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582740741",
+      "nombre": "Institución educativa inicial 1348 Las Maravillas",
+      "x": -70.1415,
+      "y": -15.4249,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582828996",
+      "nombre": "Institución Educativa Giordano Liva",
+      "x": -70.103268,
+      "y": -15.567211,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582828997",
+      "nombre": "Institución educativa inicial Giordano Liva",
+      "x": -70.102,
+      "y": -15.5668,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582828998",
+      "nombre": "Institución Educativa Palmer School",
+      "x": -70.103104,
+      "y": -15.5674,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582828999",
+      "nombre": "Institución educativa inicial No. 1139",
+      "x": -70.1004,
+      "y": -15.5675,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582829000",
+      "nombre": "Institución educativa inicial Palmer School",
+      "x": -70.103102,
+      "y": -15.567408,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582829004",
+      "nombre": "Institución Educativa Dos De Mayo",
+      "x": -70.1015,
+      "y": -15.564,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582830095",
+      "nombre": "Institución educativa inicial No. 952",
+      "x": -70.109894,
+      "y": -15.523695,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582830096",
+      "nombre": "Institución Educativa Don Bosco Salesianos",
+      "x": -70.0939,
+      "y": -15.5301,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582830883",
+      "nombre": "Institución educativa inicial 1358 Virgen De Fatima",
+      "x": -70.102,
+      "y": -15.5393,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832273",
+      "nombre": "Institución educativa inicial No. 612",
+      "x": -70.151915,
+      "y": -15.549207,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832274",
+      "nombre": "Institución Educativa No. 70579",
+      "x": -70.1521,
+      "y": -15.549,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582832275",
+      "nombre": "Institución educativa inicial 1330 Nestor Caceres Velasquez",
+      "x": -70.11859,
+      "y": -15.539104,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832277",
+      "nombre": "Institución educativa inicial No. 1161",
+      "x": -70.1169,
+      "y": -15.5488,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832278",
+      "nombre": "Institución educativa inicial 1336 La Union",
+      "x": -70.1162,
+      "y": -15.5521,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832531",
+      "nombre": "Institución Educativa No. 70573",
+      "x": -70.1798,
+      "y": -15.5213,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582832532",
+      "nombre": "Institución educativa inicial No. 953",
+      "x": -70.179317,
+      "y": -15.521093,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832566",
+      "nombre": "Institución Educativa Adventista Del Titicaca",
+      "x": -70.17901,
+      "y": -15.515549,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582832568",
+      "nombre": "Institución educativa inicial No. 1363",
+      "x": -70.174209,
+      "y": -15.496438,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582832569",
+      "nombre": "Institución educativa inicial 1343 Villa Medica",
+      "x": -70.1618,
+      "y": -15.4968,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582834363",
+      "nombre": "Institución educativa inicial Elena De Santa Maria",
+      "x": -70.125264,
+      "y": -15.521676,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582834364",
+      "nombre": "Institución educativa inicial 1360 Pentagono",
+      "x": -70.1281,
+      "y": -15.5297,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582834365",
+      "nombre": "Institución educativa inicial 1352 Taparachi",
+      "x": -70.1254,
+      "y": -15.5228,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582834370",
+      "nombre": "Institución educativa inicial No. 1331",
+      "x": -70.1331,
+      "y": -15.5211,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837795",
+      "nombre": "Institución educativa inicial International Peruvian School",
+      "x": -70.140929,
+      "y": -15.470044,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837796",
+      "nombre": "Institución educativa inicial No. 977",
+      "x": -70.1486,
+      "y": -15.4588,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837797",
+      "nombre": "Institución educativa inicial No. 1338",
+      "x": -70.1444,
+      "y": -15.4671,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837798",
+      "nombre": "Institución educativa inicial 1349 Aeropuerto",
+      "x": -70.1407,
+      "y": -15.4717,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837799",
+      "nombre": "Institución educativa inicial No. 962",
+      "x": -70.1442,
+      "y": -15.4671,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837800",
+      "nombre": "Institución Educativa Rodolfo Diesel",
+      "x": -70.1522,
+      "y": -15.4544,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582837801",
+      "nombre": "Institución educativa inicial No. 1157",
+      "x": -70.1431,
+      "y": -15.4633,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837802",
+      "nombre": "Institución educativa inicial 1333 Villa San Juan",
+      "x": -70.1507,
+      "y": -15.4614,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837803",
+      "nombre": "Institución educativa inicial No. 1149",
+      "x": -70.1526,
+      "y": -15.4627,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837805",
+      "nombre": "Institución educativa inicial No. 397",
+      "x": -70.1399,
+      "y": -15.4681,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837806",
+      "nombre": "Institución educativa inicial No. 1150",
+      "x": -70.1473,
+      "y": -15.4677,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582837807",
+      "nombre": "Institución educativa inicial No. 995",
+      "x": -70.1431,
+      "y": -15.4612,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582838142",
+      "nombre": "Institución educativa inicial Fe Y Ciencia",
+      "x": -70.1412,
+      "y": -15.451,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582838143",
+      "nombre": "Institución Educativa No. 70584",
+      "x": -70.143982,
+      "y": -15.437444,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582838144",
+      "nombre": "Institución Educativa Chimpajaran",
+      "x": -70.1466,
+      "y": -15.4365,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582838145",
+      "nombre": "Institución educativa inicial No. 982",
+      "x": -70.141,
+      "y": -15.4333,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582838146",
+      "nombre": "Institución educativa inicial No. 956",
+      "x": -70.1439,
+      "y": -15.4375,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843586",
+      "nombre": "Institución educativa inicial No. 946",
+      "x": -70.1097,
+      "y": -15.5134,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843587",
+      "nombre": "Institución educativa inicial No. 757",
+      "x": -70.106748,
+      "y": -15.504469,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843588",
+      "nombre": "Institución educativa inicial No. 1166",
+      "x": -70.1112,
+      "y": -15.5013,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843589",
+      "nombre": "Institución Educativa Thomas Alva Edison",
+      "x": -70.106756,
+      "y": -15.504499,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843590",
+      "nombre": "Institución educativa inicial No. 1165",
+      "x": -70.1091,
+      "y": -15.5026,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843591",
+      "nombre": "Institución educativa inicial No. 984",
+      "x": -70.1033,
+      "y": -15.5073,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843592",
+      "nombre": "Institución educativa inicial No. 760",
+      "x": -70.1139,
+      "y": -15.5074,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843593",
+      "nombre": "Institución educativa inicial No. 1158",
+      "x": -70.1137,
+      "y": -15.5007,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843594",
+      "nombre": "Institución Educativa No. 70580",
+      "x": -70.106723,
+      "y": -15.504419,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843599",
+      "nombre": "Institución Educativa El Pacifico",
+      "x": -70.107703,
+      "y": -15.480355,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843600",
+      "nombre": "Institución Educativa 70607 Jose Bernardo Alcedo Reluerto",
+      "x": -70.1094,
+      "y": -15.4782,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843601",
+      "nombre": "Institución educativa inicial No. 958",
+      "x": -70.1039,
+      "y": -15.4797,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843602",
+      "nombre": "Institución educativa inicial No. 324",
+      "x": -70.1131,
+      "y": -15.4802,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843603",
+      "nombre": "Institución educativa inicial No. 974",
+      "x": -70.1049,
+      "y": -15.4801,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843604",
+      "nombre": "Institución educativa inicial No. 980",
+      "x": -70.1082,
+      "y": -15.4802,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843606",
+      "nombre": "Institución educativa inicial No. 991",
+      "x": -70.1016,
+      "y": -15.4755,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843607",
+      "nombre": "Institución educativa inicial No. 965",
+      "x": -70.1045,
+      "y": -15.4751,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843608",
+      "nombre": "Institución Educativa No. 70581",
+      "x": -70.1065,
+      "y": -15.4859,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843609",
+      "nombre": "Institución educativa inicial No. 762",
+      "x": -70.1121,
+      "y": -15.475,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843610",
+      "nombre": "Institución Educativa Eden",
+      "x": -70.1145,
+      "y": -15.4816,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582843611",
+      "nombre": "Institución educativa inicial 1335 San Felipe",
+      "x": -70.1098,
+      "y": -15.4826,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843612",
+      "nombre": "Institución educativa inicial No. 948",
+      "x": -70.1117,
+      "y": -15.4911,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582843613",
+      "nombre": "Institución educativa inicial No. 1159",
+      "x": -70.11,
+      "y": -15.4891,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845631",
+      "nombre": "Institución educativa inicial No. 1154",
+      "x": -70.151511,
+      "y": -15.496368,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845632",
+      "nombre": "Institución educativa inicial No. 963",
+      "x": -70.1458,
+      "y": -15.4998,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845633",
+      "nombre": "Institución Educativa Santa Monica",
+      "x": -70.1526,
+      "y": -15.5,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582845634",
+      "nombre": "Institución educativa inicial No. 987",
+      "x": -70.1503,
+      "y": -15.5012,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845635",
+      "nombre": "Institución Educativa No. 70563",
+      "x": -70.142,
+      "y": -15.4995,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582845636",
+      "nombre": "Institución Educativa Gilmar Madera Teran",
+      "x": -70.13692,
+      "y": -15.500199,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582845637",
+      "nombre": "Institución educativa inicial 1346 6 De Enero Alto Huaynaroque",
+      "x": -70.1393,
+      "y": -15.4997,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845638",
+      "nombre": "Institución educativa inicial No. 949",
+      "x": -70.1525,
+      "y": -15.499,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845639",
+      "nombre": "Institución educativa inicial No. 611",
+      "x": -70.1569,
+      "y": -15.4966,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845640",
+      "nombre": "Institución educativa inicial No. 356",
+      "x": -70.1426,
+      "y": -15.4991,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845642",
+      "nombre": "Institución educativa inicial Gilmar Madera Teran",
+      "x": -70.1369,
+      "y": -15.500153,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582845643",
+      "nombre": "Institución educativa inicial 1345 Santa Olimpia",
+      "x": -70.1532,
+      "y": -15.5028,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582846732",
+      "nombre": "Institución Educativa San Miguel De Juliaca",
+      "x": -70.100504,
+      "y": -15.452856,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582846733",
+      "nombre": "Institución educativa inicial San Miguel De Juliaca",
+      "x": -70.100501,
+      "y": -15.45295,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582846734",
+      "nombre": "Institución educativa inicial No. 1155",
+      "x": -70.0959,
+      "y": -15.4489,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582846735",
+      "nombre": "Institución Educativa San Isidro De Ccaccachi",
+      "x": -70.1,
+      "y": -15.453241,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582846736",
+      "nombre": "Institución educativa inicial No. 983",
+      "x": -70.1,
+      "y": -15.4532,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582846737",
+      "nombre": "Institución Educativa No. 70671",
+      "x": -70.100001,
+      "y": -15.453162,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582847337",
+      "nombre": "Institución Educativa 70617 Cesar Vallejo",
+      "x": -70.1124,
+      "y": -15.4747,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582847338",
+      "nombre": "Institución educativa inicial No. 947",
+      "x": -70.1064,
+      "y": -15.471,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847339",
+      "nombre": "Institución educativa inicial No. 1144",
+      "x": -70.1104,
+      "y": -15.4721,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847340",
+      "nombre": "Institución educativa inicial No. 945",
+      "x": -70.1083,
+      "y": -15.4634,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847341",
+      "nombre": "Institución educativa inicial No. 959",
+      "x": -70.1077,
+      "y": -15.4741,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847342",
+      "nombre": "Institución educativa inicial No. 993",
+      "x": -70.1069,
+      "y": -15.4702,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847343",
+      "nombre": "Institución educativa inicial No. 1145",
+      "x": -70.1081,
+      "y": -15.4601,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847344",
+      "nombre": "Institución educativa inicial No. 994",
+      "x": -70.1088,
+      "y": -15.4636,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847346",
+      "nombre": "Institución Educativa Juliaca",
+      "x": -70.1145,
+      "y": -15.4724,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582847347",
+      "nombre": "Institución educativa inicial Juliaca",
+      "x": -70.114501,
+      "y": -15.472423,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847348",
+      "nombre": "Institución educativa inicial No. 981",
+      "x": -70.1125,
+      "y": -15.4599,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847349",
+      "nombre": "Institución educativa inicial No. 976",
+      "x": -70.1122,
+      "y": -15.4681,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582847350",
+      "nombre": "Institución Educativa San Jose Juliaca",
+      "x": -70.1122,
+      "y": -15.4721,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582847351",
+      "nombre": "Institución educativa inicial San Jose Juliaca",
+      "x": -70.11222,
+      "y": -15.472148,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848207",
+      "nombre": "Institución educativa inicial 1344 San Julian",
+      "x": -70.1572,
+      "y": -15.4945,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848208",
+      "nombre": "Institución educativa inicial No. 1169",
+      "x": -70.1546,
+      "y": -15.494,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848542",
+      "nombre": "Institución educativa inicial No. 761",
+      "x": -70.1586,
+      "y": -15.4798,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848545",
+      "nombre": "Institución Educativa Mariscal Andres Avelino Caceres",
+      "x": -70.153412,
+      "y": -15.484642,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582848546",
+      "nombre": "Institución educativa inicial Peruano Español",
+      "x": -70.1523,
+      "y": -15.4811,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848548",
+      "nombre": "Institución educativa inicial No. 1168",
+      "x": -70.157,
+      "y": -15.4754,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848550",
+      "nombre": "Institución educativa inicial Mariscal Andres Avelino Caceres",
+      "x": -70.1529,
+      "y": -15.4848,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848551",
+      "nombre": "Institución educativa inicial No. 990",
+      "x": -70.1529,
+      "y": -15.4805,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848553",
+      "nombre": "Institución educativa inicial No. 358",
+      "x": -70.1514,
+      "y": -15.4806,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848983",
+      "nombre": "Institución educativa inicial No. 964",
+      "x": -70.1363,
+      "y": -15.4593,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848984",
+      "nombre": "Institución educativa inicial No. 1162",
+      "x": -70.1331,
+      "y": -15.4626,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848985",
+      "nombre": "Institución educativa inicial 1332 San Jorge",
+      "x": -70.1345,
+      "y": -15.4579,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848986",
+      "nombre": "Institución educativa inicial Kausana Wasi",
+      "x": -70.126748,
+      "y": -15.460436,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848987",
+      "nombre": "Institución educativa inicial No. 997",
+      "x": -70.1315,
+      "y": -15.4608,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582848988",
+      "nombre": "Institución Educativa Kausana Wasi",
+      "x": -70.1267,
+      "y": -15.4604,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582848989",
+      "nombre": "Institución educativa inicial San Antonio De Padua",
+      "x": -70.1365,
+      "y": -15.4622,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582849997",
+      "nombre": "Institución educativa inicial 1350 Santa Barbara",
+      "x": -70.1247,
+      "y": -15.4616,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582850011",
+      "nombre": "Institución educativa inicial No. 996",
+      "x": -70.1222,
+      "y": -15.4656,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582850013",
+      "nombre": "Institución educativa inicial Galileo Galilei",
+      "x": -70.121211,
+      "y": -15.472841,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582850014",
+      "nombre": "Institución educativa inicial 1357 Señor De Los Milagros I",
+      "x": -70.119,
+      "y": -15.472,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582850015",
+      "nombre": "Institución Educativa La Recoleta",
+      "x": -70.11923,
+      "y": -15.467704,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582850016",
+      "nombre": "Institución educativa inicial La Recoleta",
+      "x": -70.11922,
+      "y": -15.467736,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582850018",
+      "nombre": "Institución educativa inicial No. 759",
+      "x": -70.1158,
+      "y": -15.4727,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851956",
+      "nombre": "Institución educativa inicial 1347 Santa Asuncion",
+      "x": -70.1328,
+      "y": -15.4727,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851960",
+      "nombre": "Institución educativa inicial Nuevo Peru",
+      "x": -70.131291,
+      "y": -15.465357,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851962",
+      "nombre": "Institución educativa inicial No. 1143",
+      "x": -70.1317,
+      "y": -15.4688,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851963",
+      "nombre": "Institución educativa inicial Alborada",
+      "x": -70.1305,
+      "y": -15.474,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851964",
+      "nombre": "Institución educativa inicial No. 1364",
+      "x": -70.132698,
+      "y": -15.474831,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582851965",
+      "nombre": "Prite - Divino Niño Jesus",
+      "x": -70.1359,
+      "y": -15.4722,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582851968",
+      "nombre": "Institución educativa inicial No. 975",
+      "x": -70.1293,
+      "y": -15.4691,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582853121",
+      "nombre": "Institución educativa inicial No. 972",
+      "x": -70.1208,
+      "y": -15.4643,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582853122",
+      "nombre": "Institución educativa inicial No. 979",
+      "x": -70.1226,
+      "y": -15.4686,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582853123",
+      "nombre": "Institución educativa inicial No. 609",
+      "x": -70.1154,
+      "y": -15.4682,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582853124",
+      "nombre": "Institución Educativa Escuela Mundial",
+      "x": -70.1198,
+      "y": -15.4648,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582853126",
+      "nombre": "Institución educativa inicial No. 961",
+      "x": -70.1225,
+      "y": -15.4719,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854727",
+      "nombre": "Institución educativa inicial 1326 Juan El Bueno",
+      "x": -70.1202,
+      "y": -15.5118,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854728",
+      "nombre": "Institución educativa inicial No. 331",
+      "x": -70.1179,
+      "y": -15.5144,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854729",
+      "nombre": "Institución educativa inicial 363 Corazon De Jesus",
+      "x": -70.1221,
+      "y": -15.5073,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854730",
+      "nombre": "Institución Educativa No. 70621",
+      "x": -70.118199,
+      "y": -15.51514,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582854732",
+      "nombre": "Institución Educativa 20 De Enero",
+      "x": -70.1182,
+      "y": -15.5151,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582854734",
+      "nombre": "Institución educativa inicial Martin Lutero",
+      "x": -70.117152,
+      "y": -15.510356,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854735",
+      "nombre": "Institución educativa inicial No. 1152",
+      "x": -70.1218,
+      "y": -15.5103,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582854736",
+      "nombre": "Institución Educativa Martin Lutero",
+      "x": -70.117107,
+      "y": -15.510266,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582858751",
+      "nombre": "Institución Educativa Royal Kids Ranger's",
+      "x": -70.124415,
+      "y": -15.496855,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582858752",
+      "nombre": "Institución educativa inicial No. 605",
+      "x": -70.1191,
+      "y": -15.5,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582858753",
+      "nombre": "Institución educativa inicial Gotitas Milagrosas",
+      "x": -70.1189,
+      "y": -15.4968,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582858754",
+      "nombre": "Institución educativa inicial 1473 Francisco Bolognesi",
+      "x": -70.1222,
+      "y": -15.5048,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582858759",
+      "nombre": "Institución Educativa No. 70561",
+      "x": -70.1207,
+      "y": -15.4978,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582858763",
+      "nombre": "Institución educativa inicial No. 978",
+      "x": -70.1211,
+      "y": -15.5041,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582860161",
+      "nombre": "Institución educativa inicial Miguel Grau",
+      "x": -70.121586,
+      "y": -15.503409,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582860166",
+      "nombre": "Institución educativa inicial Royal Kids",
+      "x": -70.124933,
+      "y": -15.496997,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582860167",
+      "nombre": "Institución Educativa Royal Kids",
+      "x": -70.124959,
+      "y": -15.496908,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582860173",
+      "nombre": "Institución educativa inicial 1337 Vista Alegre",
+      "x": -70.123,
+      "y": -15.50449,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861337",
+      "nombre": "Institución educativa inicial No. 954",
+      "x": -70.129216,
+      "y": -15.514341,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861338",
+      "nombre": "Institución educativa inicial 1356 San Cristobal",
+      "x": -70.1317,
+      "y": -15.517,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861339",
+      "nombre": "Institución educativa inicial Don Bosco Salesianos",
+      "x": -70.1277,
+      "y": -15.5117,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861340",
+      "nombre": "Institución educativa inicial 1355 Tahuantinsuyo Señor De Huanca",
+      "x": -70.1277,
+      "y": -15.51,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861342",
+      "nombre": "Institución Educativa Don Bosco Salesianos",
+      "x": -70.127705,
+      "y": -15.511637,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582861343",
+      "nombre": "Institución educativa inicial Carlos Oquendo De Amat",
+      "x": -70.1285,
+      "y": -15.5104,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861344",
+      "nombre": "Institución Educativa Pedro Paulet",
+      "x": -70.127,
+      "y": -15.5118,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582861346",
+      "nombre": "Institución educativa inicial No. 349",
+      "x": -70.129453,
+      "y": -15.510283,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582861347",
+      "nombre": "Institución educativa inicial No. 1340",
+      "x": -70.1303,
+      "y": -15.5072,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876451",
+      "nombre": "Institución educativa inicial Lider",
+      "x": -70.117705,
+      "y": -15.488406,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876452",
+      "nombre": "San Juan Bautista La Salle",
+      "x": -70.125331,
+      "y": -15.492139,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582876453",
+      "nombre": "Institución Educativa San Pablo",
+      "x": -70.11543,
+      "y": -15.493014,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582876456",
+      "nombre": "Institución educativa inicial Maria Reyna De Los Angeles",
+      "x": -70.1229,
+      "y": -15.4886,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876457",
+      "nombre": "Institución educativa inicial No. 985",
+      "x": -70.122701,
+      "y": -15.493512,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876461",
+      "nombre": "Institución educativa inicial Jesus Maria",
+      "x": -70.120503,
+      "y": -15.4914,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876463",
+      "nombre": "Institución Educativa Lider",
+      "x": -70.117701,
+      "y": -15.48845,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582876464",
+      "nombre": "Institución educativa inicial No. 989",
+      "x": -70.1161,
+      "y": -15.4929,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876465",
+      "nombre": "Institución educativa inicial 1361 San Jacinto",
+      "x": -70.1176,
+      "y": -15.4931,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876466",
+      "nombre": "Institución educativa inicial No. 354",
+      "x": -70.1156,
+      "y": -15.4879,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876467",
+      "nombre": "Institución educativa inicial San Francisco De Sales",
+      "x": -70.120276,
+      "y": -15.488659,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876468",
+      "nombre": "Institución Educativa Jesus Maria",
+      "x": -70.120501,
+      "y": -15.491365,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582876469",
+      "nombre": "Institución educativa inicial No. 326",
+      "x": -70.1218,
+      "y": -15.493,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876470",
+      "nombre": "Institución educativa inicial No. 1160",
+      "x": -70.127694,
+      "y": -15.489712,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876471",
+      "nombre": "Institución Educativa Asociación Educativa Adventista Cristo Rey",
+      "x": -70.121393,
+      "y": -15.489803,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582876473",
+      "nombre": "Institución educativa inicial No. 1151",
+      "x": -70.1162,
+      "y": -15.4901,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876474",
+      "nombre": "Institución educativa inicial No. 951",
+      "x": -70.12,
+      "y": -15.4932,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876475",
+      "nombre": "Institución educativa inicial Asociación Educativa Adventista Cristo Rey",
+      "x": -70.121401,
+      "y": -15.489886,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876477",
+      "nombre": "Institución educativa inicial Antonio Raymondi",
+      "x": -70.125328,
+      "y": -15.492055,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582876478",
+      "nombre": "Institución Educativa No. 70612",
+      "x": -70.116201,
+      "y": -15.490072,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878040",
+      "nombre": "Institución educativa inicial Jose Smith",
+      "x": -70.144193,
+      "y": -15.492608,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878041",
+      "nombre": "Institución Educativa Norbert Wienner",
+      "x": -70.141401,
+      "y": -15.492068,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878042",
+      "nombre": "Nazaret",
+      "x": -70.1434,
+      "y": -15.4911,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878043",
+      "nombre": "Institución Educativa Blas Pascal",
+      "x": -70.1418,
+      "y": -15.4925,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878044",
+      "nombre": "Institución educativa inicial No. 992",
+      "x": -70.146203,
+      "y": -15.487774,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878045",
+      "nombre": "Institución educativa inicial No. 339",
+      "x": -70.1443,
+      "y": -15.4937,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878046",
+      "nombre": "Institución Educativa Alexander Fleming",
+      "x": -70.139305,
+      "y": -15.491541,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878047",
+      "nombre": "Institución Educativa Las Mercedes",
+      "x": -70.139254,
+      "y": -15.490111,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878048",
+      "nombre": "Institución educativa inicial Pitagoras",
+      "x": -70.137411,
+      "y": -15.493435,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878049",
+      "nombre": "Institución educativa inicial Alexander Fleming",
+      "x": -70.1393,
+      "y": -15.4915,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878050",
+      "nombre": "Institución Educativa Politecnico Regional Los Andes",
+      "x": -70.143826,
+      "y": -15.488684,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878051",
+      "nombre": "Institución Educativa No. 70542",
+      "x": -70.138789,
+      "y": -15.489859,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878052",
+      "nombre": "Institución educativa inicial Pedro Kalbermatter",
+      "x": -70.143597,
+      "y": -15.490447,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878053",
+      "nombre": "Institución educativa inicial Miguel De Cervantes Saavedra",
+      "x": -70.138101,
+      "y": -15.493556,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878054",
+      "nombre": "Institución educativa inicial 306 Barcia Boniffati",
+      "x": -70.1386,
+      "y": -15.4889,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878055",
+      "nombre": "Institución Educativa Pitagoras",
+      "x": -70.1374,
+      "y": -15.4934,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878056",
+      "nombre": "Institución Educativa Jose Smith",
+      "x": -70.1442,
+      "y": -15.4927,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878057",
+      "nombre": "Institución educativa inicial Niño Jesus De Praga",
+      "x": -70.136981,
+      "y": -15.495548,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878058",
+      "nombre": "Institución educativa inicial No. 1156",
+      "x": -70.1436,
+      "y": -15.4867,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878059",
+      "nombre": "Institución Educativa Pedro Kalbermatter",
+      "x": -70.143585,
+      "y": -15.490545,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878060",
+      "nombre": "Institución Educativa Miguel De Cervantes Saavedra",
+      "x": -70.138107,
+      "y": -15.493592,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878061",
+      "nombre": "Institución educativa inicial Britanico School",
+      "x": -70.1469,
+      "y": -15.4929,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582878062",
+      "nombre": "Institución Educativa No. 70536",
+      "x": -70.146181,
+      "y": -15.487865,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582878064",
+      "nombre": "Institución educativa inicial Norbert Wienner",
+      "x": -70.141401,
+      "y": -15.4921,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880439",
+      "nombre": "Institución educativa inicial 1341 Señor De Huanca",
+      "x": -70.1242,
+      "y": -15.4754,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880441",
+      "nombre": "Institución educativa inicial No. 950",
+      "x": -70.1158,
+      "y": -15.4779,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880442",
+      "nombre": "Institución Educativa No. 70606",
+      "x": -70.1245,
+      "y": -15.48,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880443",
+      "nombre": "Institución Educativa Emanuel",
+      "x": -70.119889,
+      "y": -15.480427,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880444",
+      "nombre": "Institución Educativa Real Convictorio",
+      "x": -70.121933,
+      "y": -15.481926,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880445",
+      "nombre": "Institución educativa inicial No. 369",
+      "x": -70.1186,
+      "y": -15.4844,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880446",
+      "nombre": "Institución educativa inicial No. 764",
+      "x": -70.1226,
+      "y": -15.4757,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880447",
+      "nombre": "Institución educativa inicial No. 1354",
+      "x": -70.1246,
+      "y": -15.4775,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880448",
+      "nombre": "Institución Educativa Euroamericano",
+      "x": -70.1208,
+      "y": -15.4835,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880449",
+      "nombre": "Institución Educativa Jhon Von Neumenn",
+      "x": -70.124928,
+      "y": -15.478319,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880450",
+      "nombre": "Institución educativa inicial Jhon Von Neumann",
+      "x": -70.125155,
+      "y": -15.4782,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880451",
+      "nombre": "Institución educativa inicial 1359 Cincuentenario Anexo Miraflores",
+      "x": -70.1207,
+      "y": -15.4766,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880452",
+      "nombre": "Institución educativa inicial Euroamericano",
+      "x": -70.120779,
+      "y": -15.483539,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880453",
+      "nombre": "Institución educativa inicial No. 1325",
+      "x": -70.1174,
+      "y": -15.4796,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880454",
+      "nombre": "Institución educativa inicial 340 Señor De Los Milagros",
+      "x": -70.1159,
+      "y": -15.4756,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880455",
+      "nombre": "Institución educativa inicial Emanuel",
+      "x": -70.1199,
+      "y": -15.4804,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880456",
+      "nombre": "Institución educativa inicial No. 765",
+      "x": -70.123,
+      "y": -15.4819,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582880457",
+      "nombre": "Institución Educativa No. 70619",
+      "x": -70.1184,
+      "y": -15.4849,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582880458",
+      "nombre": "Institución educativa inicial No. 988",
+      "x": -70.1181,
+      "y": -15.4854,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886688",
+      "nombre": "Institución educativa inicial No. 973",
+      "x": -70.138401,
+      "y": -15.478497,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886690",
+      "nombre": "Institución educativa inicial No. 966",
+      "x": -70.1447,
+      "y": -15.4808,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886691",
+      "nombre": "Institución educativa inicial No. 320",
+      "x": -70.1473,
+      "y": -15.4794,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886694",
+      "nombre": "Institución Educativa Buena Semilla",
+      "x": -70.1413,
+      "y": -15.483,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582886695",
+      "nombre": "Institución Educativa No. 70615",
+      "x": -70.1471,
+      "y": -15.4795,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582886696",
+      "nombre": "Institución educativa inicial No. 321",
+      "x": -70.1392,
+      "y": -15.4785,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886697",
+      "nombre": "Institución Educativa Bilingüe Peruano Español",
+      "x": -70.138111,
+      "y": -15.48267,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582886698",
+      "nombre": "Institución educativa inicial Buena Semilla",
+      "x": -70.141331,
+      "y": -15.483079,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886699",
+      "nombre": "Institución educativa inicial Bilingüe Peruano Español",
+      "x": -70.138123,
+      "y": -15.482739,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886700",
+      "nombre": "Institución educativa inicial No. 1167",
+      "x": -70.1443,
+      "y": -15.4775,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582886701",
+      "nombre": "Institución educativa inicial La Casita Del Niño Jesus",
+      "x": -70.1466,
+      "y": -15.4854,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582889783",
+      "nombre": "Institución educativa inicial Nuestra Señora De Lourdes",
+      "x": -70.135,
+      "y": -15.5031,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582889784",
+      "nombre": "Institución educativa inicial No. 338",
+      "x": -70.1329,
+      "y": -15.5027,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582889785",
+      "nombre": "Señor De Los Milagros",
+      "x": -70.13654,
+      "y": -15.50187,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582889787",
+      "nombre": "Institución educativa inicial Happy Hands",
+      "x": -70.1357,
+      "y": -15.5038,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582889788",
+      "nombre": "Institución educativa inicial La Salle",
+      "x": -70.132948,
+      "y": -15.501704,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890519",
+      "nombre": "Institución educativa inicial Jesus Maestro",
+      "x": -70.132,
+      "y": -15.4804,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890520",
+      "nombre": "Institución Educativa Viva Esperanza",
+      "x": -70.128042,
+      "y": -15.478952,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582890521",
+      "nombre": "Institución educativa inicial Escuela Mundial",
+      "x": -70.128308,
+      "y": -15.483716,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890526",
+      "nombre": "Institución educativa inicial Cristo Blanco",
+      "x": -70.129009,
+      "y": -15.480063,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890527",
+      "nombre": "Institución educativa inicial Viva Esperanza",
+      "x": -70.128,
+      "y": -15.4789,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890533",
+      "nombre": "Institución educativa inicial Daniel Goleman",
+      "x": -70.134623,
+      "y": -15.475634,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890534",
+      "nombre": "Institución Educativa Cristo Blanco",
+      "x": -70.129047,
+      "y": -15.480126,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582890535",
+      "nombre": "Institución Educativa Jesus Maestro",
+      "x": -70.132007,
+      "y": -15.480432,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582890537",
+      "nombre": "Institución educativa inicial Mi Primer Camino",
+      "x": -70.1282,
+      "y": -15.4823,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582890538",
+      "nombre": "Institución Educativa Escuela Mundial",
+      "x": -70.128307,
+      "y": -15.483657,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582891962",
+      "nombre": "Institución educativa inicial Florida School",
+      "x": -70.1285,
+      "y": -15.5044,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582894331",
+      "nombre": "Institución Educativa Inicial Nueva Esperanza",
+      "x": -70.128422,
+      "y": -15.500606,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582894334",
+      "nombre": "Institución educativa inicial Maria Gorety",
+      "x": -70.127456,
+      "y": -15.498873,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582894336",
+      "nombre": "Institución educativa inicial Fernando Stahl",
+      "x": -70.126303,
+      "y": -15.499257,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896349",
+      "nombre": "Institución educativa inicial Mi Virgen De Guadalupe",
+      "x": -70.1325,
+      "y": -15.4987,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896350",
+      "nombre": "Institución Educativa Sagrada Familia",
+      "x": -70.133828,
+      "y": -15.500544,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582896351",
+      "nombre": "Institución educativa inicial Claudio Galeno",
+      "x": -70.1325,
+      "y": -15.4965,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896353",
+      "nombre": "Institución educativa inicial No. 944",
+      "x": -70.1357,
+      "y": -15.4967,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896354",
+      "nombre": "Institución educativa inicial Americana",
+      "x": -70.134309,
+      "y": -15.499343,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896355",
+      "nombre": "Institución educativa inicial Danny Mitterrand",
+      "x": -70.133315,
+      "y": -15.496761,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896357",
+      "nombre": "Institución educativa inicial Sagrada Familia",
+      "x": -70.13385,
+      "y": -15.500504,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896358",
+      "nombre": "Institución educativa inicial San Jose La Esperanza",
+      "x": -70.133605,
+      "y": -15.497848,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896359",
+      "nombre": "Institución educativa inicial Magico Pequeño Paraiso",
+      "x": -70.1319,
+      "y": -15.5006,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582896360",
+      "nombre": "Institución Educativa San Jose La Esperanza",
+      "x": -70.1336,
+      "y": -15.4978,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582896362",
+      "nombre": "Institución Educativa Claudio Galeno",
+      "x": -70.132601,
+      "y": -15.496627,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582896363",
+      "nombre": "Institución Educativa Danny Mitterrand",
+      "x": -70.1333,
+      "y": -15.4968,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902292",
+      "nombre": "Institución educativa inicial My Happy Garden",
+      "x": -70.1266,
+      "y": -15.4926,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902293",
+      "nombre": "Institución Educativa Luz Andina Reyna De Las Americas",
+      "x": -70.12842,
+      "y": -15.492512,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902296",
+      "nombre": "Institución educativa inicial William Prescott",
+      "x": -70.127044,
+      "y": -15.492928,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902299",
+      "nombre": "Institución Educativa Internacional Nivel A",
+      "x": -70.129,
+      "y": -15.4908,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902301",
+      "nombre": "Institución educativa inicial Enrique Guzman Y Valle",
+      "x": -70.1263,
+      "y": -15.4933,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902302",
+      "nombre": "Institución Educativa Enrique Guzman Y Valle",
+      "x": -70.126317,
+      "y": -15.493219,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902303",
+      "nombre": "Institución Educativa School Internacional Innova",
+      "x": -70.1271,
+      "y": -15.4935,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902304",
+      "nombre": "Institución educativa inicial Brigham Young",
+      "x": -70.127629,
+      "y": -15.491555,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902305",
+      "nombre": "Institución educativa inicial Luz Andina",
+      "x": -70.128687,
+      "y": -15.492623,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902306",
+      "nombre": "Institución educativa inicial School Internacional Innova",
+      "x": -70.127112,
+      "y": -15.493456,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902307",
+      "nombre": "Institución educativa inicial Buen Pastor",
+      "x": -70.129869,
+      "y": -15.492942,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902309",
+      "nombre": "Institución educativa inicial San Agustin De Hipona",
+      "x": -70.1274,
+      "y": -15.493514,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902311",
+      "nombre": "Cenit Galeaza",
+      "x": -70.128391,
+      "y": -15.492477,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902313",
+      "nombre": "Institución Educativa Elim",
+      "x": -70.1287,
+      "y": -15.491834,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902314",
+      "nombre": "Institución educativa inicial Peruano Britanico Francis Aston",
+      "x": -70.1292,
+      "y": -15.4932,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902316",
+      "nombre": "Institución Educativa Brigham Young",
+      "x": -70.1276,
+      "y": -15.4916,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902317",
+      "nombre": "Institución Educativa 70708 Colibri",
+      "x": -70.128104,
+      "y": -15.495244,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582902318",
+      "nombre": "Institución educativa inicial Marcelino Champagnat",
+      "x": -70.1307,
+      "y": -15.4923,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582902319",
+      "nombre": "Institución Educativa Andean Ligth School",
+      "x": -70.1292,
+      "y": -15.4927,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582959757",
+      "nombre": "Institución Educativa Fe Y Libertad",
+      "x": -70.131733,
+      "y": -15.485587,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582959758",
+      "nombre": "Institución educativa inicial Jesus Mio",
+      "x": -70.131721,
+      "y": -15.485555,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582959759",
+      "nombre": "Institución Educativa Federico More",
+      "x": -70.136232,
+      "y": -15.487559,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582959761",
+      "nombre": "Institución educativa inicial Sagrado Corazon De Jesus",
+      "x": -70.13256,
+      "y": -15.490383,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582959762",
+      "nombre": "Institución Educativa 70565 Mariano Nuñez",
+      "x": -70.1337,
+      "y": -15.4903,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582959767",
+      "nombre": "Institución educativa inicial Federico More",
+      "x": -70.1362,
+      "y": -15.4875,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582959768",
+      "nombre": "Institución educativa inicial Pontificia Catolica Santa Maria",
+      "x": -70.133864,
+      "y": -15.485843,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961977",
+      "nombre": "Innovaciones Tecnologicas",
+      "x": -70.127086,
+      "y": -15.493587,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961979",
+      "nombre": "Mario Samame Boggio",
+      "x": -70.132974,
+      "y": -15.490559,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961980",
+      "nombre": "Institución educativa inicial No. 1148",
+      "x": -70.197724,
+      "y": -15.435844,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961981",
+      "nombre": "Augusto Salazar Bondy",
+      "x": -70.133158,
+      "y": -15.495093,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961982",
+      "nombre": "Cesar Acuña Peralta",
+      "x": -70.138559,
+      "y": -15.491581,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961983",
+      "nombre": "Institución Educativa Gregor Mendel",
+      "x": -70.1344,
+      "y": -15.4925,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961985",
+      "nombre": "Institución educativa inicial Luz Y Ciencia",
+      "x": -70.133816,
+      "y": -15.492948,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961986",
+      "nombre": "Institución educativa inicial Augusto Salazar Bondy",
+      "x": -70.133182,
+      "y": -15.494964,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961989",
+      "nombre": "Institución Educativa 71016 Maria Auxiliadora",
+      "x": -70.13484,
+      "y": -15.494266,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961991",
+      "nombre": "Institución educativa inicial No. 305",
+      "x": -70.13193,
+      "y": -15.493068,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961992",
+      "nombre": "Institución educativa inicial Santa Teresita Del Niño Jesus",
+      "x": -70.136495,
+      "y": -15.4928,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582961993",
+      "nombre": "Institución educativa inicial Gregor Mendel",
+      "x": -70.127926,
+      "y": -15.496356,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582961994",
+      "nombre": "Institución Educativa Luz Y Ciencia",
+      "x": -70.1338,
+      "y": -15.493,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582968991",
+      "nombre": "Institución educativa inicial Sigma",
+      "x": -70.128405,
+      "y": -15.489747,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582968994",
+      "nombre": "Institución Educativa Eduardo Forga Selinger",
+      "x": -70.1282,
+      "y": -15.4889,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582968995",
+      "nombre": "Institución educativa inicial Magic World",
+      "x": -70.1266,
+      "y": -15.4882,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582968996",
+      "nombre": "Institución Educativa San Ignacio De Recalde",
+      "x": -70.13,
+      "y": -15.4864,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582968997",
+      "nombre": "Institución Educativa San Vicente De Paul",
+      "x": -70.130313,
+      "y": -15.489975,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582968998",
+      "nombre": "Institución Educativa Sigma",
+      "x": -70.128407,
+      "y": -15.48966,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582968999",
+      "nombre": "Institución educativa inicial Isaac Newton",
+      "x": -70.130417,
+      "y": -15.490069,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582969001",
+      "nombre": "Institución educativa inicial San Ignacio De Loyola",
+      "x": -70.126219,
+      "y": -15.488765,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582969002",
+      "nombre": "Nuestra Señora De Lourdes",
+      "x": -70.1269,
+      "y": -15.49,
+      "tipo": "EDUCACION",
+      "subtipo": "school"
+    },
+    {
+      "id": "node/5582969003",
+      "nombre": "Institución educativa inicial James Baldwin",
+      "x": -70.1299,
+      "y": -15.4905,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582969004",
+      "nombre": "Institución educativa inicial Tupac Amaru",
+      "x": -70.1261,
+      "y": -15.4902,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582969005",
+      "nombre": "Institución educativa inicial Andres Bello",
+      "x": -70.127424,
+      "y": -15.487755,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5582969006",
+      "nombre": "Institución educativa inicial Ciencia Y Vida",
+      "x": -70.128923,
+      "y": -15.488401,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/5625543221",
+      "nombre": "Universidad Peruana Unión",
+      "x": -70.176467,
+      "y": -15.513693,
+      "tipo": "EDUCACION",
+      "subtipo": "college"
+    },
+    {
+      "id": "node/5644672123",
+      "nombre": "Mia Market",
+      "x": -70.132743,
+      "y": -15.495064,
+      "tipo": "MERCADO",
+      "subtipo": "supermarket"
+    },
+    {
+      "id": "node/5644672124",
+      "nombre": "Mia Market",
+      "x": -70.133169,
+      "y": -15.495583,
+      "tipo": "MERCADO",
+      "subtipo": "supermarket"
+    },
+    {
+      "id": "node/5777017214",
+      "nombre": "J&J Manufacturas",
+      "x": -70.139967,
+      "y": -15.482991,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/6114280085",
+      "nombre": "Cristo Blanco",
+      "x": -70.13938,
+      "y": -15.501827,
+      "tipo": "TURISMO",
+      "subtipo": "attraction"
+    },
+    {
+      "id": "node/7039401655",
+      "nombre": "Santa Adriana",
+      "x": -70.154304,
+      "y": -15.484122,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "node/7039401661",
+      "nombre": "Guadalupe",
+      "x": -70.109337,
+      "y": -15.476048,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "node/7039401665",
+      "nombre": "Cono Sur",
+      "x": -70.130026,
+      "y": -15.499622,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "node/7185256287",
+      "nombre": "Terminal a Puno",
+      "x": -70.124723,
+      "y": -15.491287,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/7196963310",
+      "nombre": "Juliaca",
+      "x": -70.131051,
+      "y": -15.495974,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/7196963314",
+      "nombre": "Juliaca",
+      "x": -70.130909,
+      "y": -15.495966,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/7196963321",
+      "nombre": "Juliaca",
+      "x": -70.131117,
+      "y": -15.49611,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/7196963325",
+      "nombre": "Juliaca",
+      "x": -70.131018,
+      "y": -15.495968,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/7295347485",
+      "nombre": "Pollos",
+      "x": -70.127368,
+      "y": -15.532319,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/7515330730",
+      "nombre": "INGMACO SRL",
+      "x": -70.127405,
+      "y": -15.48618,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/8505029802",
+      "nombre": "Policlinico Juliaca - Essalud",
+      "x": -70.131552,
+      "y": -15.495529,
+      "tipo": "SALUD",
+      "subtipo": "clinic"
+    },
+    {
+      "id": "node/8812070217",
+      "nombre": "Marvisur",
+      "x": -70.130047,
+      "y": -15.479076,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/10313934669",
+      "nombre": "Institución Educativa Inicial María Jesús",
+      "x": -70.132742,
+      "y": -15.502317,
+      "tipo": "EDUCACION",
+      "subtipo": "kindergarten"
+    },
+    {
+      "id": "node/10316011591",
+      "nombre": "RENIEC Juliaca",
+      "x": -70.130692,
+      "y": -15.498639,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/10327525303",
+      "nombre": "Municipalidad de Caracoto",
+      "x": -70.102567,
+      "y": -15.567413,
+      "tipo": "INSTITUCION",
+      "subtipo": "townhall"
+    },
+    {
+      "id": "node/12176146541",
+      "nombre": "BSG Perú",
+      "x": -70.131749,
+      "y": -15.493724,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/12633967592",
+      "nombre": "Colectivos a Puno",
+      "x": -70.136544,
+      "y": -15.480611,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/12850572630",
+      "nombre": "Entel",
+      "x": -70.130453,
+      "y": -15.494022,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/12855652946",
+      "nombre": "Entel",
+      "x": -70.12961,
+      "y": -15.496307,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/12855652950",
+      "nombre": "Entel",
+      "x": -70.134447,
+      "y": -15.495924,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/13288032130",
+      "nombre": "Serenazgo San Roman",
+      "x": -70.146396,
+      "y": -15.497855,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/13432619175",
+      "nombre": "Entel",
+      "x": -70.13003,
+      "y": -15.491569,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/13623196784",
+      "nombre": "Estadio Guillermo Briceño Rosamedina",
+      "x": -70.123377,
+      "y": -15.502675,
+      "tipo": "POI"
+    },
+    {
+      "id": "node/13807880401",
+      "nombre": "Minivan a Cusco",
+      "x": -70.136166,
+      "y": -15.482748,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    },
+    {
+      "id": "node/14246589901",
+      "nombre": "Moto reyes",
+      "x": -70.136401,
+      "y": -15.486266,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "node/14246841001",
+      "nombre": "Comprado de herramientas",
+      "x": -70.134687,
+      "y": -15.485912,
+      "tipo": "MERCADO",
+      "subtipo": "marketplace"
+    },
+    {
+      "id": "node/14246879502",
+      "nombre": "Juliaca a puno",
+      "x": -70.133396,
+      "y": -15.492091,
+      "tipo": "TRANSPORTE",
+      "subtipo": "bus_station"
+    }
+  ]
+}

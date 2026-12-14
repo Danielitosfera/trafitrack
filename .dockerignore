@@ -1,2 +1,9 @@
 target/
 *.p12
+.git/
+.idea/
+.vscode/
+datos/
+*.log
+docs/
+herramientas/

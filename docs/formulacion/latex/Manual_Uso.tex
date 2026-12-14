@@ -1,0 +1,281 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  spanish,
+  12pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{graphicx}\usepackage{tgtermes}\usepackage{indentfirst}\usepackage{setspace}\usepackage{fancyhdr}\usepackage{titlesec}\usepackage{caption}\usepackage{etoolbox}\usepackage{float}
+\doublespacing
+\setlength{\parindent}{0.5in}\setlength{\parskip}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{0pt}\titlespacing*{\subsection}{0pt}{0pt}{0pt}\titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
+\captionsetup{labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false,position=top}
+\AtBeginEnvironment{longtable}{\singlespacing\small}
+\AtBeginEnvironment{verbatim}{\singlespacing\small}
+\AtBeginEnvironment{Highlighting}{\singlespacing\small}
+\AtBeginEnvironment{quote}{\singlespacing}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[height=2.2cm]{logo-universidad.png}\hspace{2cm}\includegraphics[height=2.4cm]{logo-carrera.png}\\[1.5\baselineskip]
+\textbf{Manual de uso de TrafiTrack}\\[2\baselineskip]
+Hanco Pomari Beto Cuquin \\ Taza Condori Josue Daniel \\ Yujra Ramirez Luis Fernando \\ Mamani Flores Eberth Paulo\\[1\baselineskip]
+Universidad Nacional de Juliaca\\
+Carrera de Ingeniería de Software y Sistemas\\
+Formulación y Evaluación de Proyectos\\
+Roel Dante Gomes Apaza\\
+13 de diciembre de 2026
+\end{center}
+\newpage
+\begin{center}\textbf{Manual de uso de TrafiTrack}\end{center}
+
+TrafiTrack tiene tres pantallas. Para la demostración
+arranque con \texttt{./iniciar-dev.sh} y abra
+\url{http://localhost:8080}.
+
+\section{\texorpdfstring{Pasajero
+(\texttt{/})}{Pasajero (/)}}\label{pasajero}
+
+La Figura 1 muestra la pantalla principal con los micros
+simulados de Juliaca.
+
+\begin{figure}
+\centering
+\caption{Pantalla del pasajero: mapa con micros en vivo,
+velocidad y micro más cercano}
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={Pantalla del pasajero: mapa con micros en vivo, velocidad y micro más cercano}]{pasajero.png}
+
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Al abrir se ve el mapa oscuro de Juliaca con los micros
+  como puntos en movimiento. El indicador \textbf{En vivo}
+  confirma la conexión.
+\item
+  \textbf{Elegir una línea:} abrir la lista de líneas y
+  tocar una; se resalta su recorrido, sus paraderos y solo
+  sus micros.
+\item
+  \textbf{Ver tiempos:} al tocar un micro o paradero se
+  muestra el tiempo estimado de llegada (ETA), calculado con
+  la velocidad real aprendida de esa línea y franja horaria.
+\item
+  \textbf{Mi ubicación:} permitir el GPS cuando el navegador
+  lo pida. Se muestra el \textbf{micro más cercano}, con
+  distancia y minutos. Si no hay GPS: \emph{Fijar en el
+  mapa} (arrastrable) o \emph{Ubicación aproximada por
+  internet}.
+\item
+  \textbf{Avisos de tráfico:} cuando el modelo detecta
+  congestión aparece un aviso («Tráfico muy lento entre A y
+  B»).
+\item
+  Si el mapa está lejos y no hay línea elegida: «Acerca el
+  mapa o elige una línea».
+\end{enumerate}
+
+\section{\texorpdfstring{Chofer
+(\texttt{/chofer.html})}{Chofer (/chofer.html)}}\label{chofer-chofer.html}
+
+\begin{figure}
+\centering
+\caption{Pantalla del chofer en el celular}
+\includegraphics[width=0.32\linewidth,height=\textheight,keepaspectratio,alt={Pantalla del chofer en el celular}]{chofer.png}
+
+\end{figure}
+
+Se usa desde el celular (con HTTPS para el GPS).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Ingresar el \textbf{código} entregado por la
+  administración (en beta cerrada).
+\item
+  Elegir \textbf{empresa}, \textbf{micro} y \textbf{ruta}
+  (se puede buscar por calle o lugar) y el \textbf{sentido}.
+\item
+  Pulsar \textbf{Probar mi ubicación} para comprobar el GPS
+  antes de salir.
+\item
+  Pulsar \textbf{INICIAR TRANSMISIÓN}. Mientras esté activo,
+  los pasajeros ven el micro en vivo. Un minimapa muestra la
+  posición propia.
+\item
+  En modo desarrollo hay además \emph{Simulación} y
+  \emph{Manual} para demostrar sin salir a la calle.
+\item
+  Para terminar, detener la transmisión.
+\end{enumerate}
+
+\section{\texorpdfstring{Administrador
+(\texttt{/admin.html})}{Administrador (/admin.html)}}\label{administrador-admin.html}
+
+\begin{figure}
+\centering
+\caption{Panel de administración: estado del servicio,
+avisos, códigos y rutas}
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio,alt={Panel de administración: estado del servicio, avisos, códigos y rutas}]{admin.png}
+
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Ingresar la clave (\texttt{TRAFITRACK\_ADMIN\_TOKEN}).
+\item
+  \textbf{Estado del servicio:} clientes conectados, micros
+  activos, memoria.
+\item
+  \textbf{Avisos activos:} congestiones detectadas por el
+  modelo. En desarrollo, \emph{Provocar incidente en esa
+  línea} sirve para demostrarlo.
+\item
+  \textbf{Códigos de chofer:} escribir la empresa →
+  \emph{Emitir código}; se pueden revocar.
+\item
+  \textbf{Crear una ruta:} escribir origen y destino
+  (autocompletado) → \emph{Generar ruta}. El sistema la
+  traza por las calles (300 m -- 15 km, máx. 20 rutas).
+\item
+  \textbf{Rutas propias:} listar y borrar las creadas.
+\item
+  \textbf{Modelo de aprendizaje:} velocidad comercial por
+  línea y franja horaria.
+\end{enumerate}
+
+\section{Qué ve cada persona}\label{quuxe9-ve-cada-persona}
+
+El pasajero solo conoce la dirección principal (\texttt{/}):
+esa pantalla no tiene enlaces al chofer ni al administrador.
+La pantalla del chofer pide un código en beta cerrada y la
+del administrador pide la clave, por lo que no se abren por
+accidente. En producción tampoco aparece ningún elemento de
+simulación. En la \textbf{demostración}
+(\texttt{iniciar-dev.sh} o \texttt{iniciar-demo.bat}) sí se
+ve la etiqueta «DEV · SIMULACIÓN» y los micros simulados.
+Para exponer, abra el pasajero, el chofer y el administrador
+en ventanas separadas y muestre primero la vista del
+pasajero.
+
+\section{Instalar como app en el
+celular}\label{instalar-como-app-en-el-celular}
+
+Abrir la dirección HTTPS en Chrome (Android) → menú de tres
+puntos → \emph{Instalar aplicación}; en iPhone, Safari →
+Compartir → \emph{Agregar a pantalla de inicio}. Se abre a
+pantalla completa con el ícono de TrafiTrack.
+
+\section{Guion sugerido para la exposición (5
+min)}\label{guion-sugerido-para-la-exposiciuxf3n-5-min}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{./iniciar-dev.sh} y mostrar \texttt{/} en la PC
+  (micros moviéndose, ETA, aviso de tráfico).
+\item
+  Mostrar \texttt{/admin.html}: estado, crear una ruta
+  nueva, provocar un incidente y ver el aviso en el
+  pasajero.
+\item
+  Abrir la dirección HTTPS en el celular, instalarla como
+  app y mostrar \texttt{/chofer.html} transmitiendo el GPS
+  real.
+\end{enumerate}
+
+\section{Referencias}\label{referencias}
+
+\begingroup\setlength{\parindent}{-0.5in}\setlength{\leftskip}{0.5in}
+
+Agafonkin, V. (2023). \emph{Leaflet} (Versión 1.9.4)
+{[}Software{]}. \url{https://leafletjs.com}
+
+Broadcom Inc. (2024). \emph{Spring Boot} (Versión 3.3)
+{[}Software{]}. \url{https://spring.io/projects/spring-boot}
+
+OpenStreetMap contributors. (s. f.). \emph{OpenStreetMap}.
+\url{https://www.openstreetmap.org}
+
+\endgroup
+
+\end{document}

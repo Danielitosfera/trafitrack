@@ -3,6 +3,8 @@ services:
   - type: web
     name: trafitrack
     runtime: docker
+    plan: free                     # gratis: se duerme tras ~15 min sin uso (el primer acceso tarda ~1 min)
+    autoDeploy: true               # cada push a la rama principal redespliega
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/salud
     envVars:

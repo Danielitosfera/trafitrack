@@ -6,3 +6,7 @@ datos/
 .idea/
 .vscode/
 src/main/resources/static/mapas/
+.~lock.*
+
+# Entregables del curso de Dinamica de Sistemas (no se publican)
+docs/dinamica/

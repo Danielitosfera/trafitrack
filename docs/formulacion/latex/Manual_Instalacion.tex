@@ -1,0 +1,338 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  spanish,
+  12pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{graphicx}\usepackage{tgtermes}\usepackage{indentfirst}\usepackage{setspace}\usepackage{fancyhdr}\usepackage{titlesec}\usepackage{caption}\usepackage{etoolbox}\usepackage{float}
+\doublespacing
+\setlength{\parindent}{0.5in}\setlength{\parskip}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{0pt}\titlespacing*{\subsection}{0pt}{0pt}{0pt}\titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
+\captionsetup{labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false,position=top}
+\AtBeginEnvironment{longtable}{\singlespacing\small}
+\AtBeginEnvironment{verbatim}{\singlespacing\small}
+\AtBeginEnvironment{Highlighting}{\singlespacing\small}
+\AtBeginEnvironment{quote}{\singlespacing}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[height=2.2cm]{logo-universidad.png}\hspace{2cm}\includegraphics[height=2.4cm]{logo-carrera.png}\\[1.5\baselineskip]
+\textbf{Manual de instalación de TrafiTrack}\\[2\baselineskip]
+Hanco Pomari Beto Cuquin \\ Taza Condori Josue Daniel \\ Yujra Ramirez Luis Fernando \\ Mamani Flores Eberth Paulo\\[1\baselineskip]
+Universidad Nacional de Juliaca\\
+Carrera de Ingeniería de Software y Sistemas\\
+Formulación y Evaluación de Proyectos\\
+Roel Dante Gomes Apaza\\
+13 de diciembre de 2026
+\end{center}
+\newpage
+\begin{center}\textbf{Manual de instalación de TrafiTrack}\end{center}
+
+TrafiTrack es una aplicación web (también instalable como
+app móvil PWA) que rastrea micros en tiempo real en Juliaca.
+Está construida con Spring Boot (Broadcom Inc., 2024) y
+Leaflet (Agafonkin, 2023), y su mapa usa datos de
+OpenStreetMap contributors (s. f.).
+
+\section{Requisitos}\label{requisitos}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Requisitos de instalación}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Componente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Versión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobar
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Componente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Versión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comprobar
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Linux (Ubuntu/Debian recomendado) o Windows 10/11 &
+cualquiera reciente & \texttt{uname\ -a} \\
+Java JDK & 17 o superior (probado con 21) &
+\texttt{java\ -version} \\
+Maven & 3.8+ & \texttt{mvn\ -v} \\
+Git & cualquiera & \texttt{git\ -\/-version} \\
+RAM & 512 MB para demo; ≥ 1,5 GB para la beta de 2000 micros
+& \texttt{free\ -h} \\
+\end{longtable}
+
+Instalación de requisitos en Ubuntu/Debian:
+
+\begin{verbatim}
+sudo apt update
+sudo apt install -y openjdk-21-jdk maven git
+\end{verbatim}
+
+\section{Obtener el código}\label{obtener-el-cuxf3digo}
+
+\begin{verbatim}
+git clone https://github.com/Danielitosfera/trafitrack.git
+cd trafitrack
+\end{verbatim}
+
+\section{Compilar}\label{compilar}
+
+\begin{verbatim}
+mvn package          # compila y ejecuta las pruebas; genera target/trafitrack-0.1.0.jar
+chmod +x *.sh
+\end{verbatim}
+
+\section{Ejecutar}\label{ejecutar}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Modos de ejecución}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Comando
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Modo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dirección
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Comando
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Modo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dirección
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{./iniciar-dev.sh} & \textbf{Demostración}: micros
+simulados, modelo pre-entrenado &
+\url{http://localhost:8080} \\
+\texttt{./iniciar.sh} & \textbf{Producción}: solo GPS reales
+de choferes & \url{http://localhost:8080} \\
+\texttt{./iniciar-beta.sh} & Beta cerrada (solo choferes con
+código), hasta \textasciitilde2000 micros &
+\url{http://localhost:8080} \\
+\texttt{./iniciar-https.sh} & HTTPS con certificado propio
+(para probar el GPS desde el celular) &
+\url{https://localhost:8443} \\
+\end{longtable}
+
+Para la exposición use \texttt{./iniciar-dev.sh}: se ve todo
+funcionando sin necesidad de choferes.
+
+\section{Instalación en Windows (sin
+compilar)}\label{instalaciuxf3n-en-windows-sin-compilar}
+
+No hace falta Maven ni compilar: el repositorio incluye el
+programa ya empaquetado en
+\texttt{descargas/TrafiTrack-windows.zip}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Instalar \textbf{Java 21} (Temurin, Windows x64,
+  instalador \texttt{.msi}): \url{https://adoptium.net}
+\item
+  Descargar \texttt{descargas/TrafiTrack-windows.zip} desde
+  GitHub y descomprimirlo.
+\item
+  Doble clic en \texttt{iniciar-demo.bat} (micros simulados)
+  o en \texttt{iniciar.bat} (producción).
+\item
+  Abrir \url{http://localhost:8080} en el navegador. Para
+  detener, cerrar la ventana negra.
+\end{enumerate}
+
+Si Windows muestra «No se encontró Java», reinstalar Java 21
+y volver a abrir el archivo. Para compilar desde el código
+en Windows: instalar JDK 21 y Maven, y ejecutar
+\texttt{mvn\ package}.
+
+\section{Instalación con Docker
+(alternativa)}\label{instalaciuxf3n-con-docker-alternativa}
+
+\begin{verbatim}
+docker build -t trafitrack .
+docker run -p 8080:8080 -e TRAFITRACK_ADMIN_TOKEN=mi-clave-larga trafitrack
+\end{verbatim}
+
+\section{Verificar la
+instalación}\label{verificar-la-instalaciuxf3n}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Abrir \url{http://localhost:8080} → se ve el mapa de
+  Juliaca y la etiqueta «En vivo».
+\item
+  Abrir \url{http://localhost:8080/admin.html} → pide la
+  clave del administrador.
+\item
+  \texttt{curl\ -s\ -o\ /dev/null\ -w\ "\%\{http\_code\}\textbackslash{}n"\ http://localhost:8080/}
+  → debe imprimir \texttt{200}.
+\end{enumerate}
+
+\section{Instalar la app en el celular
+(PWA)}\label{instalar-la-app-en-el-celular-pwa}
+
+Requiere que el servidor se abra por \textbf{HTTPS} (ver
+\emph{Manual de configuración}, sección HTTPS).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Android (Chrome):} abrir la dirección → menú de
+  tres puntos → \emph{Instalar aplicación} / \emph{Agregar a
+  la pantalla principal}.
+\item
+  \textbf{iPhone (Safari):} botón Compartir → \emph{Agregar
+  a pantalla de inicio}.
+\end{itemize}
+
+Queda un ícono «TrafiTrack» que abre la app a pantalla
+completa, como una app nativa.
+
+\section{Problemas frecuentes}\label{problemas-frecuentes}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Problemas frecuentes y solución}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Síntoma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Causa / solución
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Síntoma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Causa / solución
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{java:\ command\ not\ found} & Instalar el JDK (paso
+1). \\
+\texttt{release\ version\ 21\ not\ supported} & JDK
+demasiado antiguo: instalar JDK 21. \\
+Puerto 8080 ocupado &
+\texttt{PORT=9090\ ./iniciar-dev.sh} \\
+\texttt{target/trafitrack-0.1.0.jar} no existe & Falta
+ejecutar \texttt{mvn\ package}. \\
+El GPS del celular no funciona & Hace falta HTTPS
+(\texttt{./iniciar-https.sh} o un túnel); el navegador
+bloquea el GPS en \texttt{http://} fuera de localhost. \\
+\end{longtable}
+
+\section{Referencias}\label{referencias}
+
+\begingroup\setlength{\parindent}{-0.5in}\setlength{\leftskip}{0.5in}
+
+Agafonkin, V. (2023). \emph{Leaflet} (Versión 1.9.4)
+{[}Software{]}. \url{https://leafletjs.com}
+
+Broadcom Inc. (2024). \emph{Spring Boot} (Versión 3.3)
+{[}Software{]}. \url{https://spring.io/projects/spring-boot}
+
+OpenStreetMap contributors. (s. f.). \emph{OpenStreetMap}.
+\url{https://www.openstreetmap.org}
+
+\endgroup
+
+\end{document}

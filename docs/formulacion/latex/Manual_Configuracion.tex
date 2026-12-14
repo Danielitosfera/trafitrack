@@ -1,0 +1,301 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  spanish,
+  12pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{graphicx}\usepackage{tgtermes}\usepackage{indentfirst}\usepackage{setspace}\usepackage{fancyhdr}\usepackage{titlesec}\usepackage{caption}\usepackage{etoolbox}\usepackage{float}
+\doublespacing
+\setlength{\parindent}{0.5in}\setlength{\parskip}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{0pt}\titlespacing*{\subsection}{0pt}{0pt}{0pt}\titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
+\captionsetup{labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false,position=top}
+\AtBeginEnvironment{longtable}{\singlespacing\small}
+\AtBeginEnvironment{verbatim}{\singlespacing\small}
+\AtBeginEnvironment{Highlighting}{\singlespacing\small}
+\AtBeginEnvironment{quote}{\singlespacing}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[height=2.2cm]{logo-universidad.png}\hspace{2cm}\includegraphics[height=2.4cm]{logo-carrera.png}\\[1.5\baselineskip]
+\textbf{Manual de configuración de TrafiTrack}\\[2\baselineskip]
+Hanco Pomari Beto Cuquin \\ Taza Condori Josue Daniel \\ Yujra Ramirez Luis Fernando \\ Mamani Flores Eberth Paulo\\[1\baselineskip]
+Universidad Nacional de Juliaca\\
+Carrera de Ingeniería de Software y Sistemas\\
+Formulación y Evaluación de Proyectos\\
+Roel Dante Gomes Apaza\\
+13 de diciembre de 2026
+\end{center}
+\newpage
+\begin{center}\textbf{Manual de configuración de TrafiTrack}\end{center}
+
+\section{Variables de entorno}\label{variables-de-entorno}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Variables de entorno}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Para qué sirve
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Por defecto
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Para qué sirve
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Por defecto
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{TRAFITRACK\_ADMIN\_TOKEN} & Clave del panel
+\texttt{/admin.html}. Use una larga:
+\texttt{openssl\ rand\ -hex\ 24} & Si falta, se genera una
+\textbf{temporal} y se imprime una vez en el log \\
+\texttt{TRAFITRACK\_WS\_ORIGENES} & Orígenes web autorizados
+a abrir el WebSocket (separados por coma), p. ej.
+\texttt{https://mi-sitio.netlify.app} & vacío = solo el
+mismo origen \\
+\texttt{TRAFITRACK\_DATOS\_DIR} & Carpeta donde se guardan
+rutas del admin y códigos de chofer & \texttt{datos/} \\
+\texttt{TRAFITRACK\_BETA\_CERRADA} & \texttt{true} = solo
+transmiten choferes con código & \texttt{false}
+(\texttt{iniciar-beta.sh} la activa) \\
+\texttt{TRAFITRACK\_MAX\_CONEXIONES} & Conexiones
+simultáneas máximas & 40000 \\
+\texttt{PORT} & Puerto HTTP & 8080 \\
+\end{longtable}
+
+Ejemplo:
+
+\begin{verbatim}
+export TRAFITRACK_ADMIN_TOKEN=$(openssl rand -hex 24)
+echo $TRAFITRACK_ADMIN_TOKEN        # guárdela: es la clave del administrador
+./iniciar-beta.sh
+\end{verbatim}
+
+\section{Modos de ejecución}\label{modos-de-ejecuciuxf3n}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Desarrollo (\texttt{perfil\ dev})}: 2 micros
+  simulados por línea, panel del chofer con
+  \emph{Simulación} y \emph{Manual}, botón «Provocar
+  incidente» en admin, etiqueta \textbf{DEV · SIMULACIÓN}.
+  Archivo:
+  \texttt{src/main/resources/application-dev.properties}.
+\item
+  \textbf{Producción}: no existe simulación; los endpoints
+  \texttt{/api/admin/dev/*} responden 404.
+\end{itemize}
+
+\section{Memoria de la JVM}\label{memoria-de-la-jvm}
+
+Se ajusta en los scripts \texttt{iniciar*.sh}
+(\texttt{-Xmx}) o con
+\texttt{JAVA\_OPTS\_EXTRA="-Xmx4g"\ ./iniciar-beta.sh}.
+Referencia medida: \textasciitilde0,35 MB por pasajero
+conectado; 8000 pasajeros + 2000 micros ≈ 5 GB. En Docker:
+variable \texttt{JAVA\_OPTS}.
+
+\section{HTTPS (necesario para el GPS del celular y para
+instalar la
+PWA)}\label{https-necesario-para-el-gps-del-celular-y-para-instalar-la-pwa}
+
+\begin{itemize}
+\item
+  \textbf{En red local:} \texttt{./iniciar-https.sh} crea un
+  certificado autofirmado (\texttt{trafitrack.p12}) y sirve
+  en \texttt{https://IP-DE-LA-PC:8443}. El navegador avisará
+  del certificado: aceptar la excepción.
+\item
+  \textbf{Con dirección pública temporal (recomendado para
+  la demo):}
+
+\begin{verbatim}
+./iniciar-dev.sh                                   # terminal 1
+cloudflared tunnel --url http://localhost:8080     # terminal 2: imprime https://xxxx.trycloudflare.com
+\end{verbatim}
+\item
+  \textbf{En un servidor propio:} poner Caddy o Nginx
+  delante con certificado (Let\textquotesingle s Encrypt).
+  El servidor ya respeta \texttt{X-Forwarded-*}.
+\end{itemize}
+
+\section{Web estática en Netlify
+(opcional)}\label{web-estuxe1tica-en-netlify-opcional}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  En \texttt{netlify.toml} reemplazar \texttt{TU-SERVIDOR}
+  por el dominio del servidor Java.
+\item
+  En \texttt{src/main/resources/static/config.js}:
+  \texttt{window.TT\_WS\_BASE\ =\ \textquotesingle{}wss://TU-SERVIDOR\textquotesingle{};}
+\item
+  Arrancar el servidor con
+  \texttt{TRAFITRACK\_WS\_ORIGENES=https://TU-SITIO.netlify.app}.
+\end{enumerate}
+
+\section{Beta cerrada: códigos de
+chofer}\label{beta-cerrada-cuxf3digos-de-chofer}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Arrancar con \texttt{./iniciar-beta.sh}.
+\item
+  En \texttt{/admin.html} → \emph{Códigos de chofer} →
+  escribir la empresa (ej. \texttt{E1}) → \emph{Emitir
+  código}.
+\item
+  Entregar el código al chofer. Se puede revocar desde el
+  mismo panel.
+\end{enumerate}
+
+\section{Archivos de datos}\label{archivos-de-datos}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Archivos de datos}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ruta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenido
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ruta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenido
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{src/main/resources/mapas/calles.geojson} & Calles de
+Juliaca (base del mapa y de las rutas) \\
+\texttt{src/main/resources/mapas/puntos.json} & Paraderos /
+lugares para el autocompletado \\
+\texttt{datos/} & Rutas creadas por el admin y códigos
+(persisten entre reinicios; no se sube a Git) \\
+\end{longtable}
+
+\section{Seguridad}\label{seguridad}
+
+\begin{itemize}
+\tightlist
+\item
+  No existe clave por defecto. 5 intentos fallidos de clave
+  bloquean la IP 5 minutos.
+\item
+  Las rutas solo las crea/borra el administrador.
+\item
+  Los datos de ubicación de choferes requieren su
+  consentimiento (aviso de privacidad pendiente antes de
+  abrirlo al público).
+\end{itemize}
+
+\section{Referencias}\label{referencias}
+
+\begingroup\setlength{\parindent}{-0.5in}\setlength{\leftskip}{0.5in}
+
+Agafonkin, V. (2023). \emph{Leaflet} (Versión 1.9.4)
+{[}Software{]}. \url{https://leafletjs.com}
+
+Broadcom Inc. (2024). \emph{Spring Boot} (Versión 3.3)
+{[}Software{]}. \url{https://spring.io/projects/spring-boot}
+
+OpenStreetMap contributors. (s. f.). \emph{OpenStreetMap}.
+\url{https://www.openstreetmap.org}
+
+\endgroup
+
+\end{document}

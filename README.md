@@ -2,11 +2,20 @@
 
 Rastreo de micros en tiempo real para Juliaca. Spring Boot 3.3 + Leaflet. Un solo programa Java sirve la web del pasajero, la del chofer, la del administrador y el canal en vivo (WebSocket).
 
+## Documentación (entregables, formato APA 7)
+Hay un juego por curso (portada, autores y docente distintos), con manuales de instalación, configuración y uso (PDF, DOCX y fuente LaTeX) y 14 diapositivas (PPTX y PDF):
+- `docs/formulacion/` — Formulación y Evaluación de Proyectos
+- `docs/dinamica/` — Dinámica de Sistemas
+- Fuente de los textos: `docs/fuente/*.md`. Regenerar: `python3 herramientas/construir_manuales.py` y `node herramientas/diapositivas.js` (requieren pandoc, LaTeX, python-docx y, para las diapositivas, pptxgenjs, react-icons y sharp).
+- **App móvil:** TrafiTrack es una PWA instalable (Android/iPhone) desde el navegador.
+
 | Pantalla | URL | Quién |
 |---|---|---|
 | Pasajero | `/` | público |
 | Chofer | `/chofer.html` | choferes (transmiten su GPS) |
 | Administración | `/admin.html` | solo el administrador (clave) |
+
+**Windows sin compilar:** instala Java 21, descomprime `descargas/TrafiTrack-windows.zip` y abre `iniciar-demo.bat`.
 
 ```bash
 mvn package            # compila y corre las pruebas
@@ -48,6 +57,50 @@ Misma máquina de 12 núcleos y 15 GB que **comparte** CPU y RAM con 24 procesos
 - **Límite cómodo medido: ~8000 pasajeros + 2000 micros.** Con 16000 todos se conectan y el servicio no cae (sin errores de memoria), pero cada pasajero recibe una actualización cada ~5 s. En esta prueba el generador de carga compite por los mismos núcleos, así que el servidor real, solo, podría rendir más: **repite la prueba desde otra máquina** antes de afirmar 16000.
 - La **RAM** es el costo dominante (~0,35 MB por conexión): 16000 pasajeros necesitan un servidor de **≥ 8 GB**; 8000, ≥ 5 GB.
 - **No medido:** el sondeo REST de los pasajeros (`/api/eventos`, `/api/ml/resumen`, cada 15 s ≈ 2100 peticiones/s con 16000; ahora con caché de 10 s), redes móviles, ni Netlify (no se desplegó; no se hacen pruebas de carga a servicios de terceros sin desplegar).
+
+## Despliegue (pendiente de elegir: lo haré más adelante)
+Arquitectura: la **web estática** (pasajero, chofer, admin) va en **Netlify**; el **servidor Java** (WebSocket, modelo, admin, códigos de chofer) va aparte, porque Netlify no corre Java ni admite WebSocket. Para la escala medida (ver «Límites medidos») el servidor necesita **≥ 8 GB de RAM** (≥ 5 GB para 8000 pasajeros).
+
+### Paso 0 · Elegir dónde corre el servidor Java
+| Opción | Costo | Sirve para | Contras |
+|---|---|---|---|
+| **Laptop + Cloudflare Tunnel** | gratis | pruebas y demo de la tesis | la dirección cambia cada vez; depende de tu internet y de que la laptop esté encendida |
+| **Oracle Cloud Always Free** (ARM, hasta 24 GB) | gratis | piloto real y la escala medida | exige tarjeta para registrarse; la disponibilidad varía por región |
+| **VPS de pago** (4 vCPU, 8 GB) | unas decenas de USD/mes (verifica el precio actual) | piloto real, sin sorpresas | cuesta dinero |
+| Render gratis | gratis | solo pruebas muy pequeñas | 512 MB: **no alcanza** para esta escala; se duerme por inactividad |
+
+### Paso 1 · Arrancar el servidor Java
+```bash
+export TRAFITRACK_ADMIN_TOKEN=$(openssl rand -hex 24)   # clave de /admin.html (guárdala)
+export TRAFITRACK_WS_ORIGENES=https://TU-SITIO.netlify.app   # origen de la web; sin esto el WebSocket se rechaza
+./iniciar-beta.sh          # beta cerrada, puerto 8080 (JAVA_OPTS_EXTRA="-Xmx4g" para más escala)
+```
+- Disco persistente para `datos/` (rutas del admin y códigos de chofer): variable `TRAFITRACK_DATOS_DIR`.
+- El servidor debe ser accesible por **HTTPS** (la web en Netlify es https y el navegador bloquea `ws://`): con Cloudflare Tunnel ya lo da; en un VPS usa Caddy o Nginx.
+- **Cloudflare Tunnel (laptop):** instala `cloudflared` y en otra terminal `cloudflared tunnel --url http://localhost:8080`; imprime una dirección `https://….trycloudflare.com`.
+
+### Paso 2 · Poner la dirección del servidor en el repo
+- `netlify.toml`: reemplaza `TU-SERVIDOR` por el dominio del servidor (sin `https://`) en la redirección de `/api/*`.
+- `src/main/resources/static/config.js`: `window.TT_WS_BASE = 'wss://TU-SERVIDOR';`
+- `git commit` y `git push`.
+
+### Paso 3 · Conectar Netlify
+1. app.netlify.com → **Add new site → Import an existing project → GitHub**, autoriza el repo `trafitrack` (privado).
+2. Netlify lee `netlify.toml`; verifica que el *publish directory* sea `src/main/resources/static`. **Deploy**.
+3. Copia la URL `https://….netlify.app` y úsala en `TRAFITRACK_WS_ORIGENES` (paso 1); reinicia el servidor.
+- `netlify.toml` sirve las calles (0,4 MB) desde la CDN de Netlify y reenvía el resto de `/api/*` al servidor.
+
+### Paso 4 · Probar
+- `/` → pasajero, debe decir «En vivo».
+- `/admin.html` → clave de admin → **Códigos de chofer** → emite uno por empresa y entrégalo en persona.
+- `/chofer.html` en el celular con ese código (el GPS funciona por HTTPS).
+- Piloto sugerido: 2 o 3 empresas con choferes reales, y guardar sus trazas para armar las rutas reales.
+
+### Sin comprobar todavía
+El build de Netlify y el reenvío de `/api/*` (la lógica está en `netlify.toml`, pero no se desplegó); que el panel de admin funcione a través del reenvío; el sondeo REST con miles de pasajeros; redes móviles; y la prueba de 16 000 pasajeros desde una máquina distinta del servidor.
+
+### Pendiente antes de abrirlo a más gente
+Código **por chofer** (hoy es por empresa), rutas y empresas **reales** (las actuales son de ejemplo), aviso de privacidad y consentimiento de los choferes (datos de ubicación), y repetir `herramientas/prueba_estres.py` en el servidor donde se publique.
 
 ## Administrador (`/admin.html`)
 Las rutas **solo las crea y borra el administrador**; los choferes únicamente eligen entre las existentes.
